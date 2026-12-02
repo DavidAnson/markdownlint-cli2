@@ -330,8 +330,10 @@ const configurationFiles = [
  */
 const processFirstMatchingConfigurationFile = (context, fileAndHandlers, dir, memoizeFile) => {
   const { fs, noImport, parsers } = context;
+  const importExtension = /\.[cm]js$/iu;
+  const filteredFileAndHandlers = fileAndHandlers.filter(([ file ]) => !(noImport && importExtension.test(file)));
   return Promise.allSettled(
-    fileAndHandlers.map(([ name, handler ]) => {
+    filteredFileAndHandlers.map(([ name, handler ]) => {
       const file = pathPosix.join(dir, name);
       return fs.promises.access(file).then(() => [ file, handler ]);
     })

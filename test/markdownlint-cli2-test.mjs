@@ -553,7 +553,7 @@ test.suite(import.meta.url.replace(/^.*?\/(?<name>[^/]*)$/u, "$<name>"), () => {
     }).
       then((exitCode) => {
         t.assert.equal(exitCode, 1);
-        t.assert.equal(accessCalls, 10);
+        t.assert.equal(accessCalls, 6);
       });
   });
 
