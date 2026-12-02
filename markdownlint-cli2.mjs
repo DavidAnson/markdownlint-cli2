@@ -246,7 +246,7 @@ const showHelp = (/** @type {Logger} */ logMessage, /** @type {boolean} */ showB
   }
   logMessage(`https://github.com/DavidAnson/markdownlint-cli2
 
-Syntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs]
+Syntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs] [--no-modules]
 
 Glob expressions (from the globby library):
 - * matches any number of characters, but not /
@@ -269,6 +269,7 @@ Optional parameters:
 - --format        reads standard input (stdin), applies fixes, writes standard output (stdout)
 - --help          writes this message to the console and exits without doing anything else
 - --no-globs      ignores the "globs" property if present in the top-level options object
+- --no-modules    disables support for JavaScript modules by configuration, custom rules, etc.
 
 Configuration via:
 - .markdownlint-cli2.jsonc
@@ -279,8 +280,8 @@ Configuration via:
 - .markdownlint.cjs or .markdownlint.mjs
 
 Cross-platform compatibility:
-- UNIX and Windows shells expand globs according to different rules; quoting arguments is recommended
-- Some Windows shells don't handle single-quoted (') arguments well; double-quote (") is recommended
+- UNIX and Windows shells expand globs according to different rules; quoting parameters is recommended
+- Some Windows shells don't handle single-quoted (') parameters well; double-quote (") is recommended
 - Shells that expand globs do not support negated patterns (!node_modules); quoting is required here
 - Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases
 - The path separator is forward slash (/) on all platforms; backslash (\\) is automatically converted
@@ -942,14 +943,12 @@ export const main = async (/** @type {Parameters} */ params) => {
     fileContents,
     allowStdin
   } = params;
-  let {
-    noGlobs,
-    nonFileContents
-  } = params;
+  let { nonFileContents } = params;
   const logMessage = params.logMessage || noop;
   const logError = params.logError || noop;
   const fs = params.fs || fsNode;
-  const noImport = Boolean(params.noImport);
+  let noGlobs = Boolean(params.noGlobs);
+  let noImport = Boolean(params.noImport);
   const baseDirSystem =
     (directory && pathDefault.resolve(directory)) ||
     process.cwd();
@@ -993,6 +992,8 @@ export const main = async (/** @type {Parameters} */ params) => {
       shouldShowHelp = true;
     } else if (arg === "--no-globs") {
       noGlobs = true;
+    } else if (arg === "--no-modules") {
+      noImport = true;
     } else {
       return true;
     }
@@ -1022,7 +1023,7 @@ export const main = async (/** @type {Parameters} */ params) => {
       globPatterns,
       optionsArgv || optionsDefault,
       fixDefault,
-      Boolean(noGlobs)
+      noGlobs
     );
   } finally {
     if (!baseOptions?.baseMarkdownlintOptions.noBanner && !formattingContext.formatting) {

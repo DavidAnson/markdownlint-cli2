@@ -1172,11 +1172,25 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
+    "name": "markdownlint-cjs-no-modules",
+    "args": [ "--no-modules", "**/*.md" ],
+    "exitCode": 1,
+    "cwd": "markdownlint-cjs"
+  });
+
+  testCase({
     "name": "markdownlint-mjs-no-require",
     "args": [ "**/*.md" ],
     "exitCode": 1,
     "cwd": "markdownlint-mjs",
     "noImport": true
+  });
+
+  testCase({
+    "name": "markdownlint-mjs-no-modules",
+    "args": [ "--no-modules", "**/*.md" ],
+    "exitCode": 1,
+    "cwd": "markdownlint-mjs"
   });
 
   testCase({
@@ -1188,11 +1202,25 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
+    "name": "markdownlint-cli2-cjs-no-modules",
+    "args": [ "--no-modules", "**/*.md" ],
+    "exitCode": 1,
+    "cwd": "markdownlint-cli2-cjs"
+  });
+
+  testCase({
     "name": "markdownlint-cli2-mjs-no-require",
     "args": [ "**/*.md" ],
     "exitCode": 1,
     "cwd": "markdownlint-cli2-mjs",
     "noImport": true
+  });
+
+  testCase({
+    "name": "markdownlint-cli2-mjs-no-modules",
+    "args": [ "--no-modules", "**/*.md" ],
+    "exitCode": 1,
+    "cwd": "markdownlint-cli2-mjs"
   });
 
   testCase({
@@ -1204,11 +1232,40 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
+    "name": "customRules-no-modules",
+    "args": [ "--no-modules", "**/*.md" ],
+    "exitCode": 1,
+    "cwd": "customRules"
+  });
+
+  testCase({
     "name": "markdownItPlugins-no-require",
     "args": [ "**/*.md" ],
     "exitCode": 1,
     "cwd": "markdownItPlugins",
     "noImport": true
+  });
+
+  testCase({
+    "name": "markdownItPlugins-no-modules",
+    "args": [ "--no-modules", "**/*.md" ],
+    "exitCode": 1,
+    "cwd": "markdownItPlugins"
+  });
+
+  testCase({
+    "name": "outputFormatters-module-no-require",
+    "args": [ "**/*.md" ],
+    "exitCode": 1,
+    "cwd": "outputFormatters-module",
+    "noImport": true
+  });
+
+  testCase({
+    "name": "outputFormatters-module-no-modules",
+    "args": [ "--no-modules", "**/*.md" ],
+    "exitCode": 1,
+    "cwd": "outputFormatters-module"
   });
 
   testCase({

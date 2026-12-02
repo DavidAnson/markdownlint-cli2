@@ -38,4 +38,5 @@ schemas
 subdirectories
 syntaxes
 TOML
+untrusted
 YAML

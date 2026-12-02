@@ -2178,6 +2178,48 @@ exports[`markdownlint-cli2-test-fs.mjs > customRules-missing (fs) 1`] = `
 }
 `;
 
+exports[`markdownlint-cli2-test-fs.mjs > customRules-no-modules (fs) 1`] = `
+{
+  "exitCode": 1,
+  "stdout": [
+    "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
+    "Finding: **/*.md",
+    "Linting: 9 files",
+    "Summary: 24 issues in 5 files"
+  ],
+  "stderr": [
+    "dir/about.md:1:3 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:1:10 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:4 error MD032/blanks-around-lists Lists should be surrounded by blank lines [Context: \\"1. List\\"]",
+    "dir/about.md:5:1 error MD029/ol-prefix Ordered list item prefix [Expected: 2; Actual: 3; Style: 1/2/3]",
+    "dir/subdir/info.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:2:7 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\` code1\`\\"]",
+    "dir/subdir/info.md:2:26 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\`code2 \`\\"]",
+    "dir/subdir/info.md:4 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "dir/subdir2/info.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \\"## Information\\"]",
+    "dir/subdir2/info.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: \\"## Information\\"]",
+    "dir/subdir2/info.md:2:7 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\` code1\`\\"]",
+    "dir/subdir2/info.md:2:26 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\`code2 \`\\"]",
+    "dir/subdir2/info.md:4 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "dir/subdir3/info.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \\"## Information\\"]",
+    "dir/subdir3/info.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: \\"## Information\\"]",
+    "dir/subdir3/info.md:2:7 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\` code1\`\\"]",
+    "dir/subdir3/info.md:2:26 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\`code2 \`\\"]",
+    "dir/subdir3/info.md:4 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:3:10 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
+    "viewme.md:5 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:6 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \\"Description\\"]",
+    "viewme.md:12:4 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"##  Summary\\"]",
+    "viewme.md:14:14 error MD047/single-trailing-newline Files should end with a single newline character"
+  ],
+  "formatterCodeQuality": [],
+  "formatterJson": [],
+  "formatterJunit": [],
+  "formatterSarif": []
+}
+`;
+
 exports[`markdownlint-cli2-test-fs.mjs > customRules-no-require (fs) 1`] = `
 {
   "exitCode": 1,
@@ -3495,6 +3537,46 @@ exports[`markdownlint-cli2-test-fs.mjs > markdownItPlugins-missing (fs) 1`] = `
 }
 `;
 
+exports[`markdownlint-cli2-test-fs.mjs > markdownItPlugins-no-modules (fs) 1`] = `
+{
+  "exitCode": 1,
+  "stdout": [
+    "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
+    "Finding: **/*.md",
+    "Linting: 6 files",
+    "Summary: 22 issues in 6 files"
+  ],
+  "stderr": [
+    "file/link.md:3:7 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "file/link.md:3:12 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "file/link.md:3:7 error MD059/descriptive-link-text Link text should be descriptive [Context: \\"[ link ]\\"]",
+    "function/link.md:3:7 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "function/link.md:3:12 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "function/link.md:3:7 error MD059/descriptive-link-text Link text should be descriptive [Context: \\"[ link ]\\"]",
+    "module/link.md:3:7 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "module/link.md:3:12 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "module/link.md:3:7 error MD059/descriptive-link-text Link text should be descriptive [Context: \\"[ link ]\\"]",
+    "multiple/emoji.md:3:15 error MD044/proper-names Proper names should have the correct capitalization [Expected: SMILE; Actual: smile]",
+    "multiple/emoji.md:5:13 error MD044/proper-names Proper names should have the correct capitalization [Expected: FROWNING; Actual: frowning]",
+    "multiple/emoji.md:7:7 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "multiple/emoji.md:7:12 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "multiple/emoji.md:7:7 error MD059/descriptive-link-text Link text should be descriptive [Context: \\"[ link ]\\"]",
+    "multiple/emoji.md:9 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "pre-imported/link.md:3:7 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "pre-imported/link.md:3:12 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "pre-imported/link.md:3:7 error MD059/descriptive-link-text Link text should be descriptive [Context: \\"[ link ]\\"]",
+    "single/emoji.md:7:7 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "single/emoji.md:7:12 error MD039/no-space-in-links Spaces inside link text [Context: \\"[ link ]\\"]",
+    "single/emoji.md:7:7 error MD059/descriptive-link-text Link text should be descriptive [Context: \\"[ link ]\\"]",
+    "single/emoji.md:9 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]"
+  ],
+  "formatterCodeQuality": [],
+  "formatterJson": [],
+  "formatterJunit": [],
+  "formatterSarif": []
+}
+`;
+
 exports[`markdownlint-cli2-test-fs.mjs > markdownItPlugins-no-require (fs) 1`] = `
 {
   "exitCode": 1,
@@ -3577,6 +3659,38 @@ exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cjs-invalid (fs) 1`] = `
 }
 `;
 
+exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cjs-no-modules (fs) 1`] = `
+{
+  "exitCode": 1,
+  "stdout": [
+    "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
+    "Finding: **/*.md",
+    "Linting: 3 files",
+    "Summary: 14 issues in 3 files"
+  ],
+  "stderr": [
+    "dir/about.md:1:3 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:1:10 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:4 error MD032/blanks-around-lists Lists should be surrounded by blank lines [Context: \\"1. List\\"]",
+    "dir/about.md:5:1 error MD029/ol-prefix Ordered list item prefix [Expected: 2; Actual: 3; Style: 1/2/3]",
+    "dir/subdir/info.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:2:7 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\` code1\`\\"]",
+    "dir/subdir/info.md:2:26 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\`code2 \`\\"]",
+    "dir/subdir/info.md:4 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:3:10 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
+    "viewme.md:5 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:6 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \\"Description\\"]",
+    "viewme.md:12:4 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"##  Summary\\"]",
+    "viewme.md:14:14 error MD047/single-trailing-newline Files should end with a single newline character"
+  ],
+  "formatterCodeQuality": [],
+  "formatterJson": [],
+  "formatterJunit": [],
+  "formatterSarif": []
+}
+`;
+
 exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cjs-no-require (fs) 1`] = `
 {
   "exitCode": 1,
@@ -3642,6 +3756,38 @@ exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cli2-cjs-invalid (fs) 1`] 
   "exitCode": 2,
   "stdout": [
     "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)"
+  ],
+  "formatterCodeQuality": [],
+  "formatterJson": [],
+  "formatterJunit": [],
+  "formatterSarif": []
+}
+`;
+
+exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cli2-cjs-no-modules (fs) 1`] = `
+{
+  "exitCode": 1,
+  "stdout": [
+    "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
+    "Finding: **/*.md",
+    "Linting: 3 files",
+    "Summary: 14 issues in 3 files"
+  ],
+  "stderr": [
+    "dir/about.md:1:3 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:1:10 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:4 error MD032/blanks-around-lists Lists should be surrounded by blank lines [Context: \\"1. List\\"]",
+    "dir/about.md:5:1 error MD029/ol-prefix Ordered list item prefix [Expected: 2; Actual: 3; Style: 1/2/3]",
+    "dir/subdir/info.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:2:7 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\` code1\`\\"]",
+    "dir/subdir/info.md:2:26 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\`code2 \`\\"]",
+    "dir/subdir/info.md:4 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:3:10 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
+    "viewme.md:5 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:6 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \\"Description\\"]",
+    "viewme.md:12:4 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"##  Summary\\"]",
+    "viewme.md:14:14 error MD047/single-trailing-newline Files should end with a single newline character"
   ],
   "formatterCodeQuality": [],
   "formatterJson": [],
@@ -3843,6 +3989,38 @@ exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cli2-mjs-invalid (fs) 1`] 
   "exitCode": 2,
   "stdout": [
     "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)"
+  ],
+  "formatterCodeQuality": [],
+  "formatterJson": [],
+  "formatterJunit": [],
+  "formatterSarif": []
+}
+`;
+
+exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cli2-mjs-no-modules (fs) 1`] = `
+{
+  "exitCode": 1,
+  "stdout": [
+    "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
+    "Finding: **/*.md",
+    "Linting: 3 files",
+    "Summary: 14 issues in 3 files"
+  ],
+  "stderr": [
+    "dir/about.md:1:3 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:1:10 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:4 error MD032/blanks-around-lists Lists should be surrounded by blank lines [Context: \\"1. List\\"]",
+    "dir/about.md:5:1 error MD029/ol-prefix Ordered list item prefix [Expected: 2; Actual: 3; Style: 1/2/3]",
+    "dir/subdir/info.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:2:7 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\` code1\`\\"]",
+    "dir/subdir/info.md:2:26 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\`code2 \`\\"]",
+    "dir/subdir/info.md:4 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:3:10 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
+    "viewme.md:5 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:6 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \\"Description\\"]",
+    "viewme.md:12:4 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"##  Summary\\"]",
+    "viewme.md:14:14 error MD047/single-trailing-newline Files should end with a single newline character"
   ],
   "formatterCodeQuality": [],
   "formatterJson": [],
@@ -4218,6 +4396,38 @@ exports[`markdownlint-cli2-test-fs.mjs > markdownlint-mjs-invalid (fs) 1`] = `
 }
 `;
 
+exports[`markdownlint-cli2-test-fs.mjs > markdownlint-mjs-no-modules (fs) 1`] = `
+{
+  "exitCode": 1,
+  "stdout": [
+    "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
+    "Finding: **/*.md",
+    "Linting: 3 files",
+    "Summary: 14 issues in 3 files"
+  ],
+  "stderr": [
+    "dir/about.md:1:3 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:1:10 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:4 error MD032/blanks-around-lists Lists should be surrounded by blank lines [Context: \\"1. List\\"]",
+    "dir/about.md:5:1 error MD029/ol-prefix Ordered list item prefix [Expected: 2; Actual: 3; Style: 1/2/3]",
+    "dir/subdir/info.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:2:7 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\` code1\`\\"]",
+    "dir/subdir/info.md:2:26 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\`code2 \`\\"]",
+    "dir/subdir/info.md:4 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:3:10 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
+    "viewme.md:5 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:6 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \\"Description\\"]",
+    "viewme.md:12:4 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"##  Summary\\"]",
+    "viewme.md:14:14 error MD047/single-trailing-newline Files should end with a single newline character"
+  ],
+  "formatterCodeQuality": [],
+  "formatterJson": [],
+  "formatterJunit": [],
+  "formatterSarif": []
+}
+`;
+
 exports[`markdownlint-cli2-test-fs.mjs > markdownlint-mjs-no-require (fs) 1`] = `
 {
   "exitCode": 1,
@@ -4359,7 +4569,7 @@ exports[`markdownlint-cli2-test-fs.mjs > missing-argument-config-arg (fs) 1`] = 
   "exitCode": 2,
   "stdout": [
     "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
-    "https://github.com/DavidAnson/markdownlint-cli2\\n\\nSyntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs]\\n\\nGlob expressions (from the globby library):\\n- * matches any number of characters, but not /\\n- ? matches a single character, but not /\\n- ** matches any number of characters, including /\\n- {} allows for a comma-separated list of \\"or\\" expressions\\n- ! or # at the beginning of a pattern negate the match\\n- : at the beginning identifies a literal file path\\n- - as a glob represents standard input (stdin)\\n\\nDot-only glob:\\n- The command \\"markdownlint-cli2 .\\" would lint every file in the current directory tree which is probably not intended\\n- Instead, it is mapped to \\"markdownlint-cli2 *.{md,markdown}\\" which lints all Markdown files in the current directory\\n- To lint every file in the current directory tree, the command \\"markdownlint-cli2 **\\" can be used instead\\n\\nOptional parameters:\\n- --config        specifies the path to a configuration file to define the base configuration\\n- --configPointer specifies a JSON Pointer to a configuration object within the --config file\\n- --fix           updates files to resolve fixable issues (can be overridden in configuration)\\n- --format        reads standard input (stdin), applies fixes, writes standard output (stdout)\\n- --help          writes this message to the console and exits without doing anything else\\n- --no-globs      ignores the \\"globs\\" property if present in the top-level options object\\n\\nConfiguration via:\\n- .markdownlint-cli2.jsonc\\n- .markdownlint-cli2.yaml\\n- .markdownlint-cli2.cjs or .markdownlint-cli2.mjs\\n- .markdownlint.jsonc or .markdownlint.json\\n- .markdownlint.yaml or .markdownlint.yml\\n- .markdownlint.cjs or .markdownlint.mjs\\n\\nCross-platform compatibility:\\n- UNIX and Windows shells expand globs according to different rules; quoting arguments is recommended\\n- Some Windows shells don't handle single-quoted (') arguments well; double-quote (\\") is recommended\\n- Shells that expand globs do not support negated patterns (!node_modules); quoting is required here\\n- Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases\\n- The path separator is forward slash (/) on all platforms; backslash (\\\\) is automatically converted\\n- On any platform, passing the parameter \\"--\\" causes all remaining parameters to be treated literally\\n\\nThe most compatible syntax for cross-platform support:\\n$ markdownlint-cli2 \\"**/*.md\\" \\"#node_modules\\""
+    "https://github.com/DavidAnson/markdownlint-cli2\\n\\nSyntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs] [--no-modules]\\n\\nGlob expressions (from the globby library):\\n- * matches any number of characters, but not /\\n- ? matches a single character, but not /\\n- ** matches any number of characters, including /\\n- {} allows for a comma-separated list of \\"or\\" expressions\\n- ! or # at the beginning of a pattern negate the match\\n- : at the beginning identifies a literal file path\\n- - as a glob represents standard input (stdin)\\n\\nDot-only glob:\\n- The command \\"markdownlint-cli2 .\\" would lint every file in the current directory tree which is probably not intended\\n- Instead, it is mapped to \\"markdownlint-cli2 *.{md,markdown}\\" which lints all Markdown files in the current directory\\n- To lint every file in the current directory tree, the command \\"markdownlint-cli2 **\\" can be used instead\\n\\nOptional parameters:\\n- --config        specifies the path to a configuration file to define the base configuration\\n- --configPointer specifies a JSON Pointer to a configuration object within the --config file\\n- --fix           updates files to resolve fixable issues (can be overridden in configuration)\\n- --format        reads standard input (stdin), applies fixes, writes standard output (stdout)\\n- --help          writes this message to the console and exits without doing anything else\\n- --no-globs      ignores the \\"globs\\" property if present in the top-level options object\\n- --no-modules    disables support for JavaScript modules by configuration, custom rules, etc.\\n\\nConfiguration via:\\n- .markdownlint-cli2.jsonc\\n- .markdownlint-cli2.yaml\\n- .markdownlint-cli2.cjs or .markdownlint-cli2.mjs\\n- .markdownlint.jsonc or .markdownlint.json\\n- .markdownlint.yaml or .markdownlint.yml\\n- .markdownlint.cjs or .markdownlint.mjs\\n\\nCross-platform compatibility:\\n- UNIX and Windows shells expand globs according to different rules; quoting parameters is recommended\\n- Some Windows shells don't handle single-quoted (') parameters well; double-quote (\\") is recommended\\n- Shells that expand globs do not support negated patterns (!node_modules); quoting is required here\\n- Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases\\n- The path separator is forward slash (/) on all platforms; backslash (\\\\) is automatically converted\\n- On any platform, passing the parameter \\"--\\" causes all remaining parameters to be treated literally\\n\\nThe most compatible syntax for cross-platform support:\\n$ markdownlint-cli2 \\"**/*.md\\" \\"#node_modules\\""
   ],
   "stderr": [],
   "formatterCodeQuality": [],
@@ -4638,7 +4848,7 @@ exports[`markdownlint-cli2-test-fs.mjs > no-arguments (fs) 1`] = `
   "exitCode": 2,
   "stdout": [
     "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
-    "https://github.com/DavidAnson/markdownlint-cli2\\n\\nSyntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs]\\n\\nGlob expressions (from the globby library):\\n- * matches any number of characters, but not /\\n- ? matches a single character, but not /\\n- ** matches any number of characters, including /\\n- {} allows for a comma-separated list of \\"or\\" expressions\\n- ! or # at the beginning of a pattern negate the match\\n- : at the beginning identifies a literal file path\\n- - as a glob represents standard input (stdin)\\n\\nDot-only glob:\\n- The command \\"markdownlint-cli2 .\\" would lint every file in the current directory tree which is probably not intended\\n- Instead, it is mapped to \\"markdownlint-cli2 *.{md,markdown}\\" which lints all Markdown files in the current directory\\n- To lint every file in the current directory tree, the command \\"markdownlint-cli2 **\\" can be used instead\\n\\nOptional parameters:\\n- --config        specifies the path to a configuration file to define the base configuration\\n- --configPointer specifies a JSON Pointer to a configuration object within the --config file\\n- --fix           updates files to resolve fixable issues (can be overridden in configuration)\\n- --format        reads standard input (stdin), applies fixes, writes standard output (stdout)\\n- --help          writes this message to the console and exits without doing anything else\\n- --no-globs      ignores the \\"globs\\" property if present in the top-level options object\\n\\nConfiguration via:\\n- .markdownlint-cli2.jsonc\\n- .markdownlint-cli2.yaml\\n- .markdownlint-cli2.cjs or .markdownlint-cli2.mjs\\n- .markdownlint.jsonc or .markdownlint.json\\n- .markdownlint.yaml or .markdownlint.yml\\n- .markdownlint.cjs or .markdownlint.mjs\\n\\nCross-platform compatibility:\\n- UNIX and Windows shells expand globs according to different rules; quoting arguments is recommended\\n- Some Windows shells don't handle single-quoted (') arguments well; double-quote (\\") is recommended\\n- Shells that expand globs do not support negated patterns (!node_modules); quoting is required here\\n- Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases\\n- The path separator is forward slash (/) on all platforms; backslash (\\\\) is automatically converted\\n- On any platform, passing the parameter \\"--\\" causes all remaining parameters to be treated literally\\n\\nThe most compatible syntax for cross-platform support:\\n$ markdownlint-cli2 \\"**/*.md\\" \\"#node_modules\\""
+    "https://github.com/DavidAnson/markdownlint-cli2\\n\\nSyntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs] [--no-modules]\\n\\nGlob expressions (from the globby library):\\n- * matches any number of characters, but not /\\n- ? matches a single character, but not /\\n- ** matches any number of characters, including /\\n- {} allows for a comma-separated list of \\"or\\" expressions\\n- ! or # at the beginning of a pattern negate the match\\n- : at the beginning identifies a literal file path\\n- - as a glob represents standard input (stdin)\\n\\nDot-only glob:\\n- The command \\"markdownlint-cli2 .\\" would lint every file in the current directory tree which is probably not intended\\n- Instead, it is mapped to \\"markdownlint-cli2 *.{md,markdown}\\" which lints all Markdown files in the current directory\\n- To lint every file in the current directory tree, the command \\"markdownlint-cli2 **\\" can be used instead\\n\\nOptional parameters:\\n- --config        specifies the path to a configuration file to define the base configuration\\n- --configPointer specifies a JSON Pointer to a configuration object within the --config file\\n- --fix           updates files to resolve fixable issues (can be overridden in configuration)\\n- --format        reads standard input (stdin), applies fixes, writes standard output (stdout)\\n- --help          writes this message to the console and exits without doing anything else\\n- --no-globs      ignores the \\"globs\\" property if present in the top-level options object\\n- --no-modules    disables support for JavaScript modules by configuration, custom rules, etc.\\n\\nConfiguration via:\\n- .markdownlint-cli2.jsonc\\n- .markdownlint-cli2.yaml\\n- .markdownlint-cli2.cjs or .markdownlint-cli2.mjs\\n- .markdownlint.jsonc or .markdownlint.json\\n- .markdownlint.yaml or .markdownlint.yml\\n- .markdownlint.cjs or .markdownlint.mjs\\n\\nCross-platform compatibility:\\n- UNIX and Windows shells expand globs according to different rules; quoting parameters is recommended\\n- Some Windows shells don't handle single-quoted (') parameters well; double-quote (\\") is recommended\\n- Shells that expand globs do not support negated patterns (!node_modules); quoting is required here\\n- Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases\\n- The path separator is forward slash (/) on all platforms; backslash (\\\\) is automatically converted\\n- On any platform, passing the parameter \\"--\\" causes all remaining parameters to be treated literally\\n\\nThe most compatible syntax for cross-platform support:\\n$ markdownlint-cli2 \\"**/*.md\\" \\"#node_modules\\""
   ],
   "stderr": [],
   "formatterCodeQuality": [],
@@ -4653,7 +4863,7 @@ exports[`markdownlint-cli2-test-fs.mjs > no-arguments-config-arg (fs) 1`] = `
   "exitCode": 2,
   "stdout": [
     "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
-    "https://github.com/DavidAnson/markdownlint-cli2\\n\\nSyntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs]\\n\\nGlob expressions (from the globby library):\\n- * matches any number of characters, but not /\\n- ? matches a single character, but not /\\n- ** matches any number of characters, including /\\n- {} allows for a comma-separated list of \\"or\\" expressions\\n- ! or # at the beginning of a pattern negate the match\\n- : at the beginning identifies a literal file path\\n- - as a glob represents standard input (stdin)\\n\\nDot-only glob:\\n- The command \\"markdownlint-cli2 .\\" would lint every file in the current directory tree which is probably not intended\\n- Instead, it is mapped to \\"markdownlint-cli2 *.{md,markdown}\\" which lints all Markdown files in the current directory\\n- To lint every file in the current directory tree, the command \\"markdownlint-cli2 **\\" can be used instead\\n\\nOptional parameters:\\n- --config        specifies the path to a configuration file to define the base configuration\\n- --configPointer specifies a JSON Pointer to a configuration object within the --config file\\n- --fix           updates files to resolve fixable issues (can be overridden in configuration)\\n- --format        reads standard input (stdin), applies fixes, writes standard output (stdout)\\n- --help          writes this message to the console and exits without doing anything else\\n- --no-globs      ignores the \\"globs\\" property if present in the top-level options object\\n\\nConfiguration via:\\n- .markdownlint-cli2.jsonc\\n- .markdownlint-cli2.yaml\\n- .markdownlint-cli2.cjs or .markdownlint-cli2.mjs\\n- .markdownlint.jsonc or .markdownlint.json\\n- .markdownlint.yaml or .markdownlint.yml\\n- .markdownlint.cjs or .markdownlint.mjs\\n\\nCross-platform compatibility:\\n- UNIX and Windows shells expand globs according to different rules; quoting arguments is recommended\\n- Some Windows shells don't handle single-quoted (') arguments well; double-quote (\\") is recommended\\n- Shells that expand globs do not support negated patterns (!node_modules); quoting is required here\\n- Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases\\n- The path separator is forward slash (/) on all platforms; backslash (\\\\) is automatically converted\\n- On any platform, passing the parameter \\"--\\" causes all remaining parameters to be treated literally\\n\\nThe most compatible syntax for cross-platform support:\\n$ markdownlint-cli2 \\"**/*.md\\" \\"#node_modules\\""
+    "https://github.com/DavidAnson/markdownlint-cli2\\n\\nSyntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs] [--no-modules]\\n\\nGlob expressions (from the globby library):\\n- * matches any number of characters, but not /\\n- ? matches a single character, but not /\\n- ** matches any number of characters, including /\\n- {} allows for a comma-separated list of \\"or\\" expressions\\n- ! or # at the beginning of a pattern negate the match\\n- : at the beginning identifies a literal file path\\n- - as a glob represents standard input (stdin)\\n\\nDot-only glob:\\n- The command \\"markdownlint-cli2 .\\" would lint every file in the current directory tree which is probably not intended\\n- Instead, it is mapped to \\"markdownlint-cli2 *.{md,markdown}\\" which lints all Markdown files in the current directory\\n- To lint every file in the current directory tree, the command \\"markdownlint-cli2 **\\" can be used instead\\n\\nOptional parameters:\\n- --config        specifies the path to a configuration file to define the base configuration\\n- --configPointer specifies a JSON Pointer to a configuration object within the --config file\\n- --fix           updates files to resolve fixable issues (can be overridden in configuration)\\n- --format        reads standard input (stdin), applies fixes, writes standard output (stdout)\\n- --help          writes this message to the console and exits without doing anything else\\n- --no-globs      ignores the \\"globs\\" property if present in the top-level options object\\n- --no-modules    disables support for JavaScript modules by configuration, custom rules, etc.\\n\\nConfiguration via:\\n- .markdownlint-cli2.jsonc\\n- .markdownlint-cli2.yaml\\n- .markdownlint-cli2.cjs or .markdownlint-cli2.mjs\\n- .markdownlint.jsonc or .markdownlint.json\\n- .markdownlint.yaml or .markdownlint.yml\\n- .markdownlint.cjs or .markdownlint.mjs\\n\\nCross-platform compatibility:\\n- UNIX and Windows shells expand globs according to different rules; quoting parameters is recommended\\n- Some Windows shells don't handle single-quoted (') parameters well; double-quote (\\") is recommended\\n- Shells that expand globs do not support negated patterns (!node_modules); quoting is required here\\n- Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases\\n- The path separator is forward slash (/) on all platforms; backslash (\\\\) is automatically converted\\n- On any platform, passing the parameter \\"--\\" causes all remaining parameters to be treated literally\\n\\nThe most compatible syntax for cross-platform support:\\n$ markdownlint-cli2 \\"**/*.md\\" \\"#node_modules\\""
   ],
   "stderr": [],
   "formatterCodeQuality": [],
@@ -4908,7 +5118,7 @@ exports[`markdownlint-cli2-test-fs.mjs > no-globs-and-empty-args (fs) 1`] = `
   "exitCode": 2,
   "stdout": [
     "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
-    "https://github.com/DavidAnson/markdownlint-cli2\\n\\nSyntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs]\\n\\nGlob expressions (from the globby library):\\n- * matches any number of characters, but not /\\n- ? matches a single character, but not /\\n- ** matches any number of characters, including /\\n- {} allows for a comma-separated list of \\"or\\" expressions\\n- ! or # at the beginning of a pattern negate the match\\n- : at the beginning identifies a literal file path\\n- - as a glob represents standard input (stdin)\\n\\nDot-only glob:\\n- The command \\"markdownlint-cli2 .\\" would lint every file in the current directory tree which is probably not intended\\n- Instead, it is mapped to \\"markdownlint-cli2 *.{md,markdown}\\" which lints all Markdown files in the current directory\\n- To lint every file in the current directory tree, the command \\"markdownlint-cli2 **\\" can be used instead\\n\\nOptional parameters:\\n- --config        specifies the path to a configuration file to define the base configuration\\n- --configPointer specifies a JSON Pointer to a configuration object within the --config file\\n- --fix           updates files to resolve fixable issues (can be overridden in configuration)\\n- --format        reads standard input (stdin), applies fixes, writes standard output (stdout)\\n- --help          writes this message to the console and exits without doing anything else\\n- --no-globs      ignores the \\"globs\\" property if present in the top-level options object\\n\\nConfiguration via:\\n- .markdownlint-cli2.jsonc\\n- .markdownlint-cli2.yaml\\n- .markdownlint-cli2.cjs or .markdownlint-cli2.mjs\\n- .markdownlint.jsonc or .markdownlint.json\\n- .markdownlint.yaml or .markdownlint.yml\\n- .markdownlint.cjs or .markdownlint.mjs\\n\\nCross-platform compatibility:\\n- UNIX and Windows shells expand globs according to different rules; quoting arguments is recommended\\n- Some Windows shells don't handle single-quoted (') arguments well; double-quote (\\") is recommended\\n- Shells that expand globs do not support negated patterns (!node_modules); quoting is required here\\n- Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases\\n- The path separator is forward slash (/) on all platforms; backslash (\\\\) is automatically converted\\n- On any platform, passing the parameter \\"--\\" causes all remaining parameters to be treated literally\\n\\nThe most compatible syntax for cross-platform support:\\n$ markdownlint-cli2 \\"**/*.md\\" \\"#node_modules\\""
+    "https://github.com/DavidAnson/markdownlint-cli2\\n\\nSyntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs] [--no-modules]\\n\\nGlob expressions (from the globby library):\\n- * matches any number of characters, but not /\\n- ? matches a single character, but not /\\n- ** matches any number of characters, including /\\n- {} allows for a comma-separated list of \\"or\\" expressions\\n- ! or # at the beginning of a pattern negate the match\\n- : at the beginning identifies a literal file path\\n- - as a glob represents standard input (stdin)\\n\\nDot-only glob:\\n- The command \\"markdownlint-cli2 .\\" would lint every file in the current directory tree which is probably not intended\\n- Instead, it is mapped to \\"markdownlint-cli2 *.{md,markdown}\\" which lints all Markdown files in the current directory\\n- To lint every file in the current directory tree, the command \\"markdownlint-cli2 **\\" can be used instead\\n\\nOptional parameters:\\n- --config        specifies the path to a configuration file to define the base configuration\\n- --configPointer specifies a JSON Pointer to a configuration object within the --config file\\n- --fix           updates files to resolve fixable issues (can be overridden in configuration)\\n- --format        reads standard input (stdin), applies fixes, writes standard output (stdout)\\n- --help          writes this message to the console and exits without doing anything else\\n- --no-globs      ignores the \\"globs\\" property if present in the top-level options object\\n- --no-modules    disables support for JavaScript modules by configuration, custom rules, etc.\\n\\nConfiguration via:\\n- .markdownlint-cli2.jsonc\\n- .markdownlint-cli2.yaml\\n- .markdownlint-cli2.cjs or .markdownlint-cli2.mjs\\n- .markdownlint.jsonc or .markdownlint.json\\n- .markdownlint.yaml or .markdownlint.yml\\n- .markdownlint.cjs or .markdownlint.mjs\\n\\nCross-platform compatibility:\\n- UNIX and Windows shells expand globs according to different rules; quoting parameters is recommended\\n- Some Windows shells don't handle single-quoted (') parameters well; double-quote (\\") is recommended\\n- Shells that expand globs do not support negated patterns (!node_modules); quoting is required here\\n- Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases\\n- The path separator is forward slash (/) on all platforms; backslash (\\\\) is automatically converted\\n- On any platform, passing the parameter \\"--\\" causes all remaining parameters to be treated literally\\n\\nThe most compatible syntax for cross-platform support:\\n$ markdownlint-cli2 \\"**/*.md\\" \\"#node_modules\\""
   ],
   "stderr": [],
   "formatterCodeQuality": [],
@@ -4971,7 +5181,7 @@ exports[`markdownlint-cli2-test-fs.mjs > one-argument-config-arg (fs) 1`] = `
 {
   "exitCode": 2,
   "stdout": [
-    "https://github.com/DavidAnson/markdownlint-cli2\\n\\nSyntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs]\\n\\nGlob expressions (from the globby library):\\n- * matches any number of characters, but not /\\n- ? matches a single character, but not /\\n- ** matches any number of characters, including /\\n- {} allows for a comma-separated list of \\"or\\" expressions\\n- ! or # at the beginning of a pattern negate the match\\n- : at the beginning identifies a literal file path\\n- - as a glob represents standard input (stdin)\\n\\nDot-only glob:\\n- The command \\"markdownlint-cli2 .\\" would lint every file in the current directory tree which is probably not intended\\n- Instead, it is mapped to \\"markdownlint-cli2 *.{md,markdown}\\" which lints all Markdown files in the current directory\\n- To lint every file in the current directory tree, the command \\"markdownlint-cli2 **\\" can be used instead\\n\\nOptional parameters:\\n- --config        specifies the path to a configuration file to define the base configuration\\n- --configPointer specifies a JSON Pointer to a configuration object within the --config file\\n- --fix           updates files to resolve fixable issues (can be overridden in configuration)\\n- --format        reads standard input (stdin), applies fixes, writes standard output (stdout)\\n- --help          writes this message to the console and exits without doing anything else\\n- --no-globs      ignores the \\"globs\\" property if present in the top-level options object\\n\\nConfiguration via:\\n- .markdownlint-cli2.jsonc\\n- .markdownlint-cli2.yaml\\n- .markdownlint-cli2.cjs or .markdownlint-cli2.mjs\\n- .markdownlint.jsonc or .markdownlint.json\\n- .markdownlint.yaml or .markdownlint.yml\\n- .markdownlint.cjs or .markdownlint.mjs\\n\\nCross-platform compatibility:\\n- UNIX and Windows shells expand globs according to different rules; quoting arguments is recommended\\n- Some Windows shells don't handle single-quoted (') arguments well; double-quote (\\") is recommended\\n- Shells that expand globs do not support negated patterns (!node_modules); quoting is required here\\n- Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases\\n- The path separator is forward slash (/) on all platforms; backslash (\\\\) is automatically converted\\n- On any platform, passing the parameter \\"--\\" causes all remaining parameters to be treated literally\\n\\nThe most compatible syntax for cross-platform support:\\n$ markdownlint-cli2 \\"**/*.md\\" \\"#node_modules\\""
+    "https://github.com/DavidAnson/markdownlint-cli2\\n\\nSyntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs] [--no-modules]\\n\\nGlob expressions (from the globby library):\\n- * matches any number of characters, but not /\\n- ? matches a single character, but not /\\n- ** matches any number of characters, including /\\n- {} allows for a comma-separated list of \\"or\\" expressions\\n- ! or # at the beginning of a pattern negate the match\\n- : at the beginning identifies a literal file path\\n- - as a glob represents standard input (stdin)\\n\\nDot-only glob:\\n- The command \\"markdownlint-cli2 .\\" would lint every file in the current directory tree which is probably not intended\\n- Instead, it is mapped to \\"markdownlint-cli2 *.{md,markdown}\\" which lints all Markdown files in the current directory\\n- To lint every file in the current directory tree, the command \\"markdownlint-cli2 **\\" can be used instead\\n\\nOptional parameters:\\n- --config        specifies the path to a configuration file to define the base configuration\\n- --configPointer specifies a JSON Pointer to a configuration object within the --config file\\n- --fix           updates files to resolve fixable issues (can be overridden in configuration)\\n- --format        reads standard input (stdin), applies fixes, writes standard output (stdout)\\n- --help          writes this message to the console and exits without doing anything else\\n- --no-globs      ignores the \\"globs\\" property if present in the top-level options object\\n- --no-modules    disables support for JavaScript modules by configuration, custom rules, etc.\\n\\nConfiguration via:\\n- .markdownlint-cli2.jsonc\\n- .markdownlint-cli2.yaml\\n- .markdownlint-cli2.cjs or .markdownlint-cli2.mjs\\n- .markdownlint.jsonc or .markdownlint.json\\n- .markdownlint.yaml or .markdownlint.yml\\n- .markdownlint.cjs or .markdownlint.mjs\\n\\nCross-platform compatibility:\\n- UNIX and Windows shells expand globs according to different rules; quoting parameters is recommended\\n- Some Windows shells don't handle single-quoted (') parameters well; double-quote (\\") is recommended\\n- Shells that expand globs do not support negated patterns (!node_modules); quoting is required here\\n- Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases\\n- The path separator is forward slash (/) on all platforms; backslash (\\\\) is automatically converted\\n- On any platform, passing the parameter \\"--\\" causes all remaining parameters to be treated literally\\n\\nThe most compatible syntax for cross-platform support:\\n$ markdownlint-cli2 \\"**/*.md\\" \\"#node_modules\\""
   ],
   "stderr": [],
   "formatterCodeQuality": [],
@@ -6086,6 +6296,40 @@ exports[`markdownlint-cli2-test-fs.mjs > outputFormatters-module (fs) 1`] = `
     "mjs: viewme.md 12 MD019/no-multiple-space-atx",
     "mjs: viewme.md 14 MD047/single-trailing-newline"
   ],
+  "formatterCodeQuality": [],
+  "formatterJson": [],
+  "formatterJunit": [],
+  "formatterSarif": []
+}
+`;
+
+exports[`markdownlint-cli2-test-fs.mjs > outputFormatters-module-no-modules (fs) 1`] = `
+{
+  "exitCode": 1,
+  "stdout": [
+    "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
+    "Finding: **/*.md",
+    "Linting: 1 file",
+    "Summary: 5 issues in 1 file"
+  ],
+  "stderr": [],
+  "formatterCodeQuality": [],
+  "formatterJson": [],
+  "formatterJunit": [],
+  "formatterSarif": []
+}
+`;
+
+exports[`markdownlint-cli2-test-fs.mjs > outputFormatters-module-no-require (fs) 1`] = `
+{
+  "exitCode": 1,
+  "stdout": [
+    "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
+    "Finding: **/*.md",
+    "Linting: 1 file",
+    "Summary: 5 issues in 1 file"
+  ],
+  "stderr": [],
   "formatterCodeQuality": [],
   "formatterJson": [],
   "formatterJunit": [],

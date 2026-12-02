@@ -67,7 +67,7 @@ As a [GitHub Action][github-action] via
 markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)
 https://github.com/DavidAnson/markdownlint-cli2
 
-Syntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs]
+Syntax: markdownlint-cli2 glob0 [glob1] [...] [globN] [--config file] [--configPointer pointer] [--fix] [--format] [--help] [--no-globs] [--no-modules]
 
 Glob expressions (from the globby library):
 - * matches any number of characters, but not /
@@ -90,6 +90,7 @@ Optional parameters:
 - --format        reads standard input (stdin), applies fixes, writes standard output (stdout)
 - --help          writes this message to the console and exits without doing anything else
 - --no-globs      ignores the "globs" property if present in the top-level options object
+- --no-modules    disables support for JavaScript modules by configuration, custom rules, etc.
 
 Configuration via:
 - .markdownlint-cli2.jsonc
@@ -100,8 +101,8 @@ Configuration via:
 - .markdownlint.cjs or .markdownlint.mjs
 
 Cross-platform compatibility:
-- UNIX and Windows shells expand globs according to different rules; quoting arguments is recommended
-- Some Windows shells don't handle single-quoted (') arguments well; double-quote (") is recommended
+- UNIX and Windows shells expand globs according to different rules; quoting parameters is recommended
+- Some Windows shells don't handle single-quoted (') parameters well; double-quote (") is recommended
 - Shells that expand globs do not support negated patterns (!node_modules); quoting is required here
 - Some UNIX shells parse exclamation (!) in double-quotes; hashtag (#) is recommended in these cases
 - The path separator is forward slash (/) on all platforms; backslash (\) is automatically converted
@@ -124,7 +125,7 @@ markdownlint-cli2 "**/*.md" "#node_modules"
 ```
 
 Because sharing the same configuration between "normal" and "fix" modes is
-common, the `--fix` argument can be used to default the `fix` property (see
+common, the `--fix` parameter can be used to default the `fix` property (see
 below) to `true` (though it can still be overridden by a configuration file):
 
 ```bash
@@ -132,7 +133,7 @@ markdownlint-cli2 --fix "**/*.md" "#node_modules"
 ```
 
 In cases where it is not convenient to store a configuration file in the root
-of a project, the `--config` argument can be used to provide a path to any
+of a project, the `--config` parameter can be used to provide a path to any
 supported configuration file/format:
 
 ```bash
@@ -146,9 +147,9 @@ like `.jsonc`, `.yaml`, `.mjs`, or `.toml` and its kind (see below) will be
 inferred. The configuration file will be loaded, parsed, and applied as a base
 configuration for the current directory - which will then be handled normally.
 
-The `--configPointer` argument allows the use of [JSON Pointer][json-pointer]
+The `--configPointer` parameter allows the use of [JSON Pointer][json-pointer]
 syntax to identify a sub-object within the configuration file specified by
-`--config` (see above). This argument can be used with any configuration file
+`--config` (see above). This parameter can be used with any configuration file
 type and makes it possible to nest configuration data within another file like
 `package.json` or `pyproject.toml` (e.g., via `/key` or `/key/subkey`).
 
@@ -206,7 +207,7 @@ docker run -v $PWD:/workdir davidanson/markdownlint-cli2:v0.24.2 "**/*.md" "#nod
 Notes:
 
 - As when using the [command line][command-line], glob patterns are passed as
-  arguments.
+  parameters.
 - This image is built on the official [Node.js Docker image][nodejs-docker].
   Per security best practices, the [default user `node`][nodejs-docker-non-root]
   runs with restricted permissions. If it is necessary to run as `root`, pass
@@ -274,6 +275,21 @@ supported by the `--format` command-line parameter. When `--format` is set:
 - Globs and other input sources are ignored
 - The `--fix` parameter is implicitly set
 - The exit code `1` is not used
+
+### Security
+
+By default, `.cjs` and `.mjs` JavaScript modules are loaded and executed when
+they meet either of the following criteria:
+
+- Exist anywhere in the project directory structure and are named like one of
+  the supported configuration files (see below)
+- Are specified by `customRules`, `markdownItPlugins`, or `outputFormatters` in
+  a configuration file (see below)
+
+Referencing local modules is generally safe because it is assumed that a project
+and its files are not subject to tampering. For scenarios where unwanted
+modification **is** possible, the `--no-modules` command-line parameter can be
+used to prevent the execution of untrusted code.
 
 ## Rule List
 
@@ -363,7 +379,7 @@ supported by the `--format` command-line parameter. When `--format` is set:
     - This top-level setting is valid **only** in the directory from which
       `markdownlint-cli2` is run
   - `globs`: `Array` of `String`s defining glob expressions to append to the
-    command-line arguments
+    command-line parameters
     - This setting can be used instead of (or in addition to) passing globs on
       the command-line and offers identical performance
     - This setting is ignored when the `--no-globs` parameter is passed on the
@@ -375,7 +391,7 @@ supported by the `--format` command-line parameter. When `--format` is set:
     - This setting has the best performance when applied to the directory from
       which `markdownlint-cli2` is run
       - In this case, glob expressions are negated (by adding a leading `!`) and
-        appended to the command-line arguments before file enumeration
+        appended to the command-line parameters before file enumeration
       - The setting is not inherited by nested configuration files in this case
     - When this setting is applied in subdirectories, ignoring of files is done
       after file enumeration, so large directories can negatively impact
