@@ -488,6 +488,73 @@ exports[`markdownlint-cli2-test-exec.mjs > config-relative-module-arg (exec) 1`]
 }
 `;
 
+exports[`markdownlint-cli2-test-exec.mjs > customRules-no-require (exec) 1`] = `
+{
+  "exitCode": 1,
+  "stdout": [
+    "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
+    "Finding: **/*.md",
+    "Linting: 9 files",
+    "Summary: 49 issues in 9 files"
+  ],
+  "stderr": [
+    "dir/about.md:1 error first-line Rule that reports an error for the first line",
+    "dir/about.md:1:3 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:1:10 error MD021/no-multiple-space-closed-atx Multiple spaces inside hashes on closed atx style heading [Context: \\"#  About  #\\"]",
+    "dir/about.md:3 error every-n-lines Rule that reports an error every N lines [Line number 3]",
+    "dir/about.md:4 error MD032/blanks-around-lists Lists should be surrounded by blank lines [Context: \\"1. List\\"]",
+    "dir/about.md:5:1 error MD029/ol-prefix Ordered list item prefix [Expected: 2; Actual: 3; Style: 1/2/3]",
+    "dir/about.md:6 error every-n-lines Rule that reports an error every N lines [Line number 6]",
+    "dir/subdir/hr.md:1:6 error extended-ascii Only extended ASCII characters are allowed [Blocked character: '✅']",
+    "dir/subdir/hr.md:1 error first-line Rule that reports an error for the first line",
+    "dir/subdir/hr.md:3 error sample-rule-commonjs Sample rule (commonjs) [Sample error for hr]",
+    "dir/subdir/hr.md:3 error sample-rule-module Sample rule (module) [Sample error for hr]",
+    "dir/subdir/info.md:1 error first-line Rule that reports an error for the first line",
+    "dir/subdir/info.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: \\"## Information\\"]",
+    "dir/subdir/info.md:2:7 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\` code1\`\\"]",
+    "dir/subdir/info.md:2:26 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\`code2 \`\\"]",
+    "dir/subdir/info.md:4 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "dir/subdir2/info.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \\"## Information\\"]",
+    "dir/subdir2/info.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: \\"## Information\\"]",
+    "dir/subdir2/info.md:2:7 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\` code1\`\\"]",
+    "dir/subdir2/info.md:2:26 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\`code2 \`\\"]",
+    "dir/subdir2/info.md:4 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "dir/subdir3/info.md:1 error first-line Rule that reports an error for the first line",
+    "dir/subdir3/info.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \\"## Information\\"]",
+    "dir/subdir3/info.md:1 error MD041/first-line-heading/first-line-h1 First line in a file should be a top-level heading [Context: \\"## Information\\"]",
+    "dir/subdir3/info.md:2:7 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\` code1\`\\"]",
+    "dir/subdir3/info.md:2:26 error MD038/no-space-in-code Spaces inside code span elements [Context: \\"\`code2 \`\\"]",
+    "dir/subdir3/info.md:3 error every-n-lines Rule that reports an error every N lines [Line number 3]",
+    "dir/subdir3/info.md:4 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "dir2/hr.md:3 error sample-rule-commonjs Sample rule (commonjs) [Sample error for hr]",
+    "dir2/hr.md:3 error sample-rule-module Sample rule (module) [Sample error for hr]",
+    "dir3/hr.md:1 error first-line Rule that reports an error for the first line",
+    "dir3/hr.md:2 error second-line Rule that reports an error for the second line",
+    "dir3/hr.md:3 error every-n-lines Rule that reports an error every N lines [Line number 3]",
+    "dir3/hr.md:3 error sample-rule-commonjs Sample rule (commonjs) [Sample error for hr]",
+    "dir3/hr.md:3 error sample-rule-module Sample rule (module) [Sample error for hr]",
+    "dir4/hr.md:3 error sample-rule-commonjs Sample rule (commonjs) [Sample error for hr]",
+    "dir4/hr.md:3 error sample-rule-module Sample rule (module) [Sample error for hr]",
+    "viewme.md:1 error first-line Rule that reports an error for the first line",
+    "viewme.md:3 error any-blockquote Rule that reports an error for any blockquote [Blockquote spans 1 line(s).] [Context: \\"> Tagli\\"]",
+    "viewme.md:3 error every-n-lines Rule that reports an error every N lines [Line number 3]",
+    "viewme.md:3:10 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
+    "viewme.md:5 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
+    "viewme.md:6 error every-n-lines Rule that reports an error every N lines [Line number 6]",
+    "viewme.md:6 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \\"Description\\"]",
+    "viewme.md:9 error every-n-lines Rule that reports an error every N lines [Line number 9]",
+    "viewme.md:12 error every-n-lines Rule that reports an error every N lines [Line number 12]",
+    "viewme.md:12:4 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"##  Summary\\"]",
+    "viewme.md:14:14 error MD047/single-trailing-newline Files should end with a single newline character"
+  ],
+  "formatterCodeQuality": [],
+  "formatterJson": [],
+  "formatterJunit": [],
+  "formatterSarif": []
+}
+`;
+
 exports[`markdownlint-cli2-test-exec.mjs > dotfiles-explicit (exec) 1`] = `
 {
   "exitCode": 0,

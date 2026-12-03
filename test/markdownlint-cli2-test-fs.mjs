@@ -54,7 +54,6 @@ test.suite(import.meta.url.replace(/^.*?\/(?<name>[^/]*)$/u, "$<name>"), () => {
     invoke,
     copyDir,
     removeDir,
-    "includeNoImport": true,
     "includeEnv": false,
     "includeScript": false,
     "usesVirtualFs": true

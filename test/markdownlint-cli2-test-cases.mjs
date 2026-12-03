@@ -26,7 +26,6 @@ import { newLineRe as newlineRe } from "markdownlint/helpers";
  * @property {(relative: string, args: string[], noImport: boolean | undefined, env: Record<string, string> | undefined, script: string | undefined) => InvokeFn} invoke Function to invoke tests.
  * @property {(fromDir: string, toDir: string) => Promise<void>} copyDir Function to copy directory.
  * @property {(dir: string) => Promise<void>} removeDir Function to remove directory.
- * @property {boolean} includeNoImport Include no-import-based tests.
  * @property {boolean} includeEnv Include environment-based tests.
  * @property {boolean} includeScript Include script-based tests.
  * @property {boolean} usesVirtualFs Uses (ephemeral) virtual file system.
@@ -72,7 +71,6 @@ const testCases = (/** @type {TestConfiguration} */ {
   baseDir,
   copyDir,
   removeDir,
-  includeNoImport,
   includeEnv,
   includeScript,
   usesVirtualFs,
@@ -101,7 +99,6 @@ const testCases = (/** @type {TestConfiguration} */ {
     const usesEnv = Boolean(env);
     const usesScript = Boolean(script);
     if (
-      (noImport && !includeNoImport) ||
       (usesEnv && !includeEnv) ||
       (usesScript && !includeScript) ||
       (failsVirtualFs && usesVirtualFs)

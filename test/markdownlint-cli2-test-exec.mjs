@@ -49,7 +49,6 @@ const shardExecSuite = (/** @type {number} */ shardIndex, /** @type {number} */ 
       invoke,
       copyDir,
       removeDir,
-      "includeNoImport": false,
       "includeEnv": true,
       "includeScript": true,
       "usesVirtualFs": false,
