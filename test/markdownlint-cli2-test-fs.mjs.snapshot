@@ -2220,7 +2220,7 @@ exports[`markdownlint-cli2-test-fs.mjs > customRules-no-modules (fs) 1`] = `
 }
 `;
 
-exports[`markdownlint-cli2-test-fs.mjs > customRules-no-require (fs) 1`] = `
+exports[`markdownlint-cli2-test-fs.mjs > customRules-nomodules (fs) 1`] = `
 {
   "exitCode": 1,
   "stdout": [
@@ -3577,7 +3577,7 @@ exports[`markdownlint-cli2-test-fs.mjs > markdownItPlugins-no-modules (fs) 1`] =
 }
 `;
 
-exports[`markdownlint-cli2-test-fs.mjs > markdownItPlugins-no-require (fs) 1`] = `
+exports[`markdownlint-cli2-test-fs.mjs > markdownItPlugins-nomodules (fs) 1`] = `
 {
   "exitCode": 1,
   "stdout": [
@@ -3691,7 +3691,7 @@ exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cjs-no-modules (fs) 1`] = 
 }
 `;
 
-exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cjs-no-require (fs) 1`] = `
+exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cjs-nomodules (fs) 1`] = `
 {
   "exitCode": 1,
   "stdout": [
@@ -3796,7 +3796,7 @@ exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cli2-cjs-no-modules (fs) 1
 }
 `;
 
-exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cli2-cjs-no-require (fs) 1`] = `
+exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cli2-cjs-nomodules (fs) 1`] = `
 {
   "exitCode": 1,
   "stdout": [
@@ -4029,7 +4029,7 @@ exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cli2-mjs-no-modules (fs) 1
 }
 `;
 
-exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cli2-mjs-no-require (fs) 1`] = `
+exports[`markdownlint-cli2-test-fs.mjs > markdownlint-cli2-mjs-nomodules (fs) 1`] = `
 {
   "exitCode": 1,
   "stdout": [
@@ -4428,7 +4428,7 @@ exports[`markdownlint-cli2-test-fs.mjs > markdownlint-mjs-no-modules (fs) 1`] = 
 }
 `;
 
-exports[`markdownlint-cli2-test-fs.mjs > markdownlint-mjs-no-require (fs) 1`] = `
+exports[`markdownlint-cli2-test-fs.mjs > markdownlint-mjs-nomodules (fs) 1`] = `
 {
   "exitCode": 1,
   "stdout": [
@@ -6320,7 +6320,7 @@ exports[`markdownlint-cli2-test-fs.mjs > outputFormatters-module-no-modules (fs)
 }
 `;
 
-exports[`markdownlint-cli2-test-fs.mjs > outputFormatters-module-no-require (fs) 1`] = `
+exports[`markdownlint-cli2-test-fs.mjs > outputFormatters-module-nomodules (fs) 1`] = `
 {
   "exitCode": 1,
   "stdout": [

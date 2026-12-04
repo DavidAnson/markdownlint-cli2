@@ -549,7 +549,7 @@ test.suite(import.meta.url.replace(/^.*?\/(?<name>[^/]*)$/u, "$<name>"), () => {
           writeFile
         }
       },
-      "noImport": true
+      "noModules": true
     }).
       then((exitCode) => {
         t.assert.equal(exitCode, 1);
@@ -621,7 +621,7 @@ test.suite(import.meta.url.replace(/^.*?\/(?<name>[^/]*)$/u, "$<name>"), () => {
       });
   });
 
-  test("custom fs, using node:fs and noImport=false", (t) => {
+  test("custom fs, using node:fs and noModules=false", (t) => {
     t.plan(2);
     return markdownlintCli2({
       "directory": "test/markdownlint-cjs",
@@ -630,14 +630,14 @@ test.suite(import.meta.url.replace(/^.*?\/(?<name>[^/]*)$/u, "$<name>"), () => {
         "outputFormatters": [ [ outputFormatterLengthIs(t, 11) ] ]
       },
       "fs": nodeFs,
-      "noImport": false
+      "noModules": false
     }).
       then((exitCode) => {
         t.assert.equal(exitCode, 1);
       });
   });
 
-  test("custom fs, using node:fs and noImport=true", (t) => {
+  test("custom fs, using node:fs and noModules=true", (t) => {
     t.plan(2);
     return markdownlintCli2({
       "directory": "test/markdownlint-cjs",
@@ -646,7 +646,7 @@ test.suite(import.meta.url.replace(/^.*?\/(?<name>[^/]*)$/u, "$<name>"), () => {
         "outputFormatters": [ [ outputFormatterLengthIs(t, 14) ] ]
       },
       "fs": nodeFs,
-      "noImport": true
+      "noModules": true
     }).
       then((exitCode) => {
         t.assert.equal(exitCode, 1);
@@ -665,7 +665,7 @@ test.suite(import.meta.url.replace(/^.*?\/(?<name>[^/]*)$/u, "$<name>"), () => {
         "outputFormatters": [ [ outputFormatterLengthIs(t, 10) ] ]
       },
       "fs": new FsVirtual(files),
-      "noImport": true
+      "noModules": true
     });
     t.assert.equal(exitCode, 1);
   });

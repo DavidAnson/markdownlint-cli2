@@ -64,11 +64,11 @@ const resolveModulePaths = (/** @type {string} */ dir, /** @type {string[]} */ m
 );
 
 // Import a module ID with a custom directory in the path
-const importModule = async (/** @type {string[] | string} */ dirOrDirs, /** @type {any} */ id, /** @type {boolean} */ noImport) => {
+const importModule = async (/** @type {string[] | string} */ dirOrDirs, /** @type {any} */ id, /** @type {boolean} */ noModules) => {
   if (typeof id !== "string") {
     return id;
   }
-  if (noImport) {
+  if (noModules) {
     return null;
   }
   const dirs = Array.isArray(dirOrDirs) ? dirOrDirs : [ dirOrDirs ];
@@ -100,19 +100,19 @@ const importModule = async (/** @type {string[] | string} */ dirOrDirs, /** @typ
 };
 
 // Import an array of modules by ID
-const importModuleIds = (/** @type {string[]} */ dirs, /** @type {any[]} */ ids, /** @type {boolean} */ noImport) => (
+const importModuleIds = (/** @type {string[]} */ dirs, /** @type {any[]} */ ids, /** @type {boolean} */ noModules) => (
   Promise.all(
     ids.map(
-      (id) => importModule(dirs, id, noImport)
+      (id) => importModule(dirs, id, noModules)
     )
   ).then((results) => results.filter(Boolean))
 );
 
 // Import an array of modules by ID (preserving parameters)
-const importModuleIdsAndParams = (/** @type {string[]} */ dirs, /** @type {any[][]} */ idsAndParams, /** @type {boolean} */ noImport) => (
+const importModuleIdsAndParams = (/** @type {string[]} */ dirs, /** @type {any[][]} */ idsAndParams, /** @type {boolean} */ noModules) => (
   Promise.all(
     idsAndParams.map(
-      (idAndParams) => importModule(dirs, idAndParams[0], noImport).
+      (idAndParams) => importModule(dirs, idAndParams[0], noModules).
         then((module) => module && [ module, ...idAndParams.slice(1) ])
     )
   ).then((results) => results.filter(Boolean))
@@ -150,7 +150,7 @@ const extendOptionsObject = (/** @type {ExecutionContext} */ context, /** @type 
 
 // Read an options or config file in any format and return the object
 const readOptionsOrConfig = async (/** @type {ExecutionContext} */ context, /** @type {string} */ configPath, /** @type {string | undefined} */ configPointer) => {
-  const { fs, noImport } = context;
+  const { fs, noModules } = context;
   const basename = pathPosix.basename(configPath);
   const dirname = pathPosix.dirname(configPath);
   let options = null;
@@ -162,13 +162,13 @@ const readOptionsOrConfig = async (/** @type {ExecutionContext} */ context, /** 
     } else if (basename.endsWith(".markdownlint-cli2.yaml")) {
       options = await readYaml(configPath, fs);
     } else if (basename.endsWith(".markdownlint-cli2.cjs") || basename.endsWith(".markdownlint-cli2.mjs")) {
-      options = cloneOptions(await importModule(dirname, basename, noImport));
+      options = cloneOptions(await importModule(dirname, basename, noModules));
     } else if (basename.endsWith(".markdownlint.jsonc") || basename.endsWith(".markdownlint.json")) {
       config = await readJsonc(configPath, fs);
     } else if (basename.endsWith(".markdownlint.yaml") || basename.endsWith(".markdownlint.yml")) {
       config = await readYaml(configPath, fs);
     } else if (basename.endsWith(".markdownlint.cjs") || basename.endsWith(".markdownlint.mjs")) {
-      config = cloneOptions(await importModule(dirname, basename, noImport));
+      config = cloneOptions(await importModule(dirname, basename, noModules));
     } else if (basename.endsWith(".jsonc") || basename.endsWith(".json")) {
       unknown = await readJsonc(configPath, fs);
     } else if (basename.endsWith(".toml")) {
@@ -176,7 +176,7 @@ const readOptionsOrConfig = async (/** @type {ExecutionContext} */ context, /** 
     } else if (basename.endsWith(".yaml") || basename.endsWith(".yml")) {
       unknown = await readYaml(configPath, fs);
     } else if (basename.endsWith(".cjs") || basename.endsWith(".mjs")) {
-      unknown = cloneOptions(await importModule(dirname, basename, noImport));
+      unknown = cloneOptions(await importModule(dirname, basename, noModules));
     } else {
       throw new Error(
         "Configuration file should be one of the supported names " +
@@ -296,12 +296,12 @@ $ markdownlint-cli2 "**/*.md" "#node_modules"`);
 // Options inputs do not need special handling
 const readJsoncWrapper = (/** @type {ConfigurationHandlerParams} */ { file, fs }) => readJsonc(file, fs);
 const readYamlWrapper = (/** @type {ConfigurationHandlerParams} */ { file, fs }) => readYaml(file, fs);
-const importOptionsModuleWrapper = async (/** @type {ConfigurationHandlerParams} */ { dir, file, noImport }) =>
-  cloneOptions(await importModule(dir, file, noImport));
+const importOptionsModuleWrapper = async (/** @type {ConfigurationHandlerParams} */ { dir, file, noModules }) =>
+  cloneOptions(await importModule(dir, file, noModules));
 // Configuration inputs need "extends" handled
 const readConfigWrapper = (/** @type {ConfigurationHandlerParams} */ { file, fs, parsers }) => readConfig(file, parsers, fs);
-const importConfigModuleWrapper = async (/** @type {ConfigurationHandlerParams} */ { context, dir, file, noImport }) =>
-  extendConfigObject(context, cloneOptions(await importModule(dir, file, noImport)), file);
+const importConfigModuleWrapper = async (/** @type {ConfigurationHandlerParams} */ { context, dir, file, noModules }) =>
+  extendConfigObject(context, cloneOptions(await importModule(dir, file, noModules)), file);
 
 /** @type {ConfigurationFileAndHandler[] } */
 const optionsFiles = [
@@ -330,9 +330,9 @@ const configurationFiles = [
  * @returns {Promise<any>} Configuration file content.
  */
 const processFirstMatchingConfigurationFile = (context, fileAndHandlers, dir, memoizeFile) => {
-  const { fs, noImport, parsers } = context;
+  const { fs, noModules, parsers } = context;
   const importExtension = /\.[cm]js$/iu;
-  const filteredFileAndHandlers = fileAndHandlers.filter(([ file ]) => !(noImport && importExtension.test(file)));
+  const filteredFileAndHandlers = fileAndHandlers.filter(([ file ]) => !(noModules && importExtension.test(file)));
   return Promise.allSettled(
     filteredFileAndHandlers.map(([ name, handler ]) => {
       const file = pathPosix.join(dir, name);
@@ -343,7 +343,7 @@ const processFirstMatchingConfigurationFile = (context, fileAndHandlers, dir, me
       /** @type {ConfigurationFileAndHandler} */
       const [ file, handler ] = values.find((result) => (result.status === "fulfilled"))?.value || [ "[UNUSED]", noop ];
       memoizeFile(file);
-      return handler({ context, dir, file, fs, noImport, parsers });
+      return handler({ context, dir, file, fs, noModules, parsers });
     });
 };
 
@@ -593,7 +593,7 @@ const createDirInfos = async (
       }
       delete dirToDirInfo[dir];
     } else {
-      const { noImport } = context;
+      const { noModules } = context;
       const { markdownlintOptions, relativeDir } = dirInfo;
       const effectiveDir = relativeDir || dir;
       const effectiveModulePaths = resolveModulePaths(
@@ -606,7 +606,7 @@ const createDirInfos = async (
             [ effectiveDir, ...effectiveModulePaths ],
             // @ts-ignore
             markdownlintOptions.customRules,
-            noImport
+            noModules
           ).then((customRules) => {
             // Expand nested arrays (for packages that export multiple rules)
             markdownlintOptions.customRules = customRules.flat();
@@ -618,7 +618,7 @@ const createDirInfos = async (
           importModuleIdsAndParams(
             [ effectiveDir, ...effectiveModulePaths ],
             markdownlintOptions.markdownItPlugins,
-            noImport
+            noModules
           ).then((markdownItPlugins) => {
             markdownlintOptions.markdownItPlugins = markdownItPlugins;
           })
@@ -901,7 +901,7 @@ const outputResults = async (
   /** @type {string[]} */ modulePaths,
   /** @type {Logger} */ logMessage,
   /** @type {Logger} */ logError,
-  /** @type {boolean} */ noImport
+  /** @type {boolean} */ noModules
 ) => {
   // eslint-disable-next-line unicorn/prefer-early-return
   if (outputFormatters || (results.length > 0)) {
@@ -922,7 +922,7 @@ const outputResults = async (
     const dir = relativeDir || baseDir;
     const dirs = [ dir, ...modulePaths ];
     const formattersAndParams = outputFormatters
-      ? await importModuleIdsAndParams(dirs, outputFormatters, noImport)
+      ? await importModuleIdsAndParams(dirs, outputFormatters, noModules)
       // eslint-disable-next-line no-inline-comments, unicorn/no-await-expression-member
       : [ [ (await import(/* webpackMode: "eager" */ "markdownlint-cli2-formatter-default")).default ] ];
     await Promise.all(formattersAndParams.map((formatterAndParams) => {
@@ -948,7 +948,7 @@ export const main = async (/** @type {Parameters} */ params) => {
   const logError = params.logError || noop;
   const fs = params.fs || fsNode;
   let noGlobs = Boolean(params.noGlobs);
-  let noImport = Boolean(params.noImport);
+  let noModules = Boolean(params.noModules);
   const baseDirSystem =
     (directory && pathDefault.resolve(directory)) ||
     process.cwd();
@@ -993,7 +993,7 @@ export const main = async (/** @type {Parameters} */ params) => {
     } else if (arg === "--no-globs") {
       noGlobs = true;
     } else if (arg === "--no-modules") {
-      noImport = true;
+      noModules = true;
     } else {
       return true;
     }
@@ -1003,7 +1003,7 @@ export const main = async (/** @type {Parameters} */ params) => {
     return showHelp(logMessage, true);
   }
   /** @type {ExecutionContext} */
-  const context = { baseDir, baseDirSystem, fs, noImport, "parsers": allParsers };
+  const context = { baseDir, baseDirSystem, fs, noModules, "parsers": allParsers };
   // Read argv configuration file (if relevant and present)
   let optionsArgv = null;
   let relativeDir = null;
@@ -1126,7 +1126,7 @@ export const main = async (/** @type {Parameters} */ params) => {
       modulePaths,
       logMessage,
       logError,
-      noImport
+      noModules
     );
   }
   // Return result
@@ -1149,7 +1149,7 @@ export const main = async (/** @type {Parameters} */ params) => {
  * @property {string} baseDir Base directory (POSIX).
  * @property {string} baseDirSystem Base directory (non-POSIX).
  * @property {FsLike} fs File system object.
- * @property {boolean} noImport No import.
+ * @property {boolean} noModules No modules.
  * @property {ConfigurationParser[]} parsers Configuration file parsers.
  */
 
@@ -1163,7 +1163,7 @@ export const main = async (/** @type {Parameters} */ params) => {
  * @property {Logger} [logError] Log error.
  * @property {Logger} [logMessage] Log message.
  * @property {boolean} [noGlobs] No globs.
- * @property {boolean} [noImport] No import.
+ * @property {boolean} [noModules] No modules.
  * @property {Record<string, string>} [nonFileContents] Non-file contents.
  * @property {Options} [optionsDefault] Options default.
  * @property {Options} [optionsOverride] Options override.
@@ -1180,7 +1180,7 @@ export const main = async (/** @type {Parameters} */ params) => {
  * @property {string} file Configuration file.
  * @property {FsLike} fs File system object.
  * @property {ConfigurationParser[]} parsers Configuration file parsers.
- * @property {boolean} noImport No import.
+ * @property {boolean} noModules No modules.
  */
 
 /** @typedef {[ string, (params: ConfigurationHandlerParams) => Promise<any> ] } ConfigurationFileAndHandler */

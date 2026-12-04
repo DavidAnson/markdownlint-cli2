@@ -23,10 +23,10 @@ import { newLineRe as newlineRe } from "markdownlint/helpers";
  * @typedef {object} TestConfiguration
  * @property {string} host Host name.
  * @property {string} baseDir Base directory.
- * @property {(relative: string, args: string[], noImport: boolean | undefined, env: Record<string, string> | undefined, script: string | undefined) => InvokeFn} invoke Function to invoke tests.
+ * @property {(relative: string, args: string[], noModules: boolean | undefined, env: Record<string, string> | undefined, script: string | undefined) => InvokeFn} invoke Function to invoke tests.
  * @property {(fromDir: string, toDir: string) => Promise<void>} copyDir Function to copy directory.
  * @property {(dir: string) => Promise<void>} removeDir Function to remove directory.
- * @property {boolean} includeNoImport Include no-import-based tests.
+ * @property {boolean} includeNoModules Include noModules-based tests.
  * @property {boolean} includeEnv Include environment-based tests.
  * @property {boolean} includeScript Include script-based tests.
  * @property {boolean} usesVirtualFs Uses (ephemeral) virtual file system.
@@ -45,7 +45,7 @@ import { newLineRe as newlineRe } from "markdownlint/helpers";
  * @property {Record<string, string>} [env] Environment.
  * @property {RegExp} [stderrRe] Standard error regular expression.
  * @property {boolean} [isolate] Isolate test directory.
- * @property {boolean} [noImport] Set noImport option.
+ * @property {boolean} [noModules] Set noModules option.
  * @property {boolean} [failsVirtualFs] Fails with virtual file system.
  */
 
@@ -72,7 +72,7 @@ const testCases = (/** @type {TestConfiguration} */ {
   baseDir,
   copyDir,
   removeDir,
-  includeNoImport,
+  includeNoModules,
   includeEnv,
   includeScript,
   usesVirtualFs,
@@ -90,7 +90,7 @@ const testCases = (/** @type {TestConfiguration} */ {
       cwd,
       env,
       stderrRe,
-      noImport,
+      noModules,
       failsVirtualFs
     } = options;
     if ((shardTotal > 1) && ((stableRandomNumber(name) % shardTotal) !== shardIndex)) {
@@ -101,7 +101,7 @@ const testCases = (/** @type {TestConfiguration} */ {
     const usesEnv = Boolean(env);
     const usesScript = Boolean(script);
     if (
-      (noImport && !includeNoImport) ||
+      (noModules && !includeNoModules) ||
       (usesEnv && !includeEnv) ||
       (usesScript && !includeScript) ||
       (failsVirtualFs && usesVirtualFs)
@@ -116,7 +116,7 @@ const testCases = (/** @type {TestConfiguration} */ {
       const relative = (isolate && isolatedDir) || cwd || shadow || name;
       const directory = path.join(import.meta.dirname, relative);
       await setup(shadow || name, isolatedDir).
-        then(invoke(relative, args, noImport, env, script)).
+        then(invoke(relative, args, noModules, env, script)).
         then((/** @type {InvokeResult} */ result) => Promise.all([
           result,
           result.readFile(
@@ -1164,11 +1164,11 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
-    "name": "markdownlint-cjs-no-require",
+    "name": "markdownlint-cjs-nomodules",
     "args": [ "**/*.md" ],
     "exitCode": 1,
     "cwd": "markdownlint-cjs",
-    "noImport": true
+    "noModules": true
   });
 
   testCase({
@@ -1179,11 +1179,11 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
-    "name": "markdownlint-mjs-no-require",
+    "name": "markdownlint-mjs-nomodules",
     "args": [ "**/*.md" ],
     "exitCode": 1,
     "cwd": "markdownlint-mjs",
-    "noImport": true
+    "noModules": true
   });
 
   testCase({
@@ -1194,11 +1194,11 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
-    "name": "markdownlint-cli2-cjs-no-require",
+    "name": "markdownlint-cli2-cjs-nomodules",
     "args": [ "**/*.md" ],
     "exitCode": 1,
     "cwd": "markdownlint-cli2-cjs",
-    "noImport": true
+    "noModules": true
   });
 
   testCase({
@@ -1209,11 +1209,11 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
-    "name": "markdownlint-cli2-mjs-no-require",
+    "name": "markdownlint-cli2-mjs-nomodules",
     "args": [ "**/*.md" ],
     "exitCode": 1,
     "cwd": "markdownlint-cli2-mjs",
-    "noImport": true
+    "noModules": true
   });
 
   testCase({
@@ -1224,11 +1224,11 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
-    "name": "customRules-no-require",
+    "name": "customRules-nomodules",
     "args": [ "**/*.md" ],
     "exitCode": 1,
     "cwd": "customRules",
-    "noImport": true
+    "noModules": true
   });
 
   testCase({
@@ -1239,11 +1239,11 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
-    "name": "markdownItPlugins-no-require",
+    "name": "markdownItPlugins-nomodules",
     "args": [ "**/*.md" ],
     "exitCode": 1,
     "cwd": "markdownItPlugins",
-    "noImport": true
+    "noModules": true
   });
 
   testCase({
@@ -1254,11 +1254,11 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
-    "name": "outputFormatters-module-no-require",
+    "name": "outputFormatters-module-nomodules",
     "args": [ "**/*.md" ],
     "exitCode": 1,
     "cwd": "outputFormatters-module",
-    "noImport": true
+    "noModules": true
   });
 
   testCase({

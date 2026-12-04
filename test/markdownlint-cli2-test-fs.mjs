@@ -15,7 +15,7 @@ const files = await FsVirtual.mirrorDirectory(fs, directory, globby, baseDir);
 const copyDir = () => Promise.reject(new Error("UNUSED"));
 const removeDir = copyDir;
 
-const invoke = (/** @type {string} */ relative, /** @type {string[]} */ args, /** @type {boolean | undefined} */ noImport) => () => {
+const invoke = (/** @type {string} */ relative, /** @type {string[]} */ args, /** @type {boolean | undefined} */ noModules) => () => {
   /** @type {string[]} */
   const stdout = [];
   /** @type {string[]} */
@@ -30,7 +30,7 @@ const invoke = (/** @type {string} */ relative, /** @type {string[]} */ args, /*
     "logError": (/** @type {string} */ err) => {
       stderr.push(err);
     },
-    noImport,
+    noModules,
     "fs": fsVirtual
   }).
     catch((error) => {
@@ -54,7 +54,7 @@ test.suite(import.meta.url.replace(/^.*?\/(?<name>[^/]*)$/u, "$<name>"), () => {
     invoke,
     copyDir,
     removeDir,
-    "includeNoImport": true,
+    "includeNoModules": true,
     "includeEnv": false,
     "includeScript": false,
     "usesVirtualFs": true
