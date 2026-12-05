@@ -155,7 +155,7 @@
           "combine": {
             "description": "Strategy for combining override config with parent config",
             "type": "string",
-            "pattern": "merge|replace"
+            "pattern": "inherit|merge|replace"
           }
         },
         "required": [ "filter", "config", "combine" ]

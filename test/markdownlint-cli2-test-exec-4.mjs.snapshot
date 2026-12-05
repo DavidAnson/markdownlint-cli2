@@ -1574,7 +1574,7 @@ exports[`markdownlint-cli2-test-exec.mjs > overrides (exec) 1`] = `
     "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
     "Finding: **/*.md",
     "Linting: 4 files",
-    "Summary: 14 issues in 4 files"
+    "Summary: 13 issues in 4 files"
   ],
   "stderr": [
     "copyme.md:5 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
@@ -1583,7 +1583,6 @@ exports[`markdownlint-cli2-test-exec.mjs > overrides (exec) 1`] = `
     "copyme.md:14:14 error MD047/single-trailing-newline Files should end with a single newline character",
     "dir/copyme.md:3:10 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
     "dir/copyme.md:5 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
-    "dir/copyme.md:6 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \\"Description\\"]",
     "dir/copyme.md:12:4 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"##  Summary\\"]",
     "dir/viewme.md:3:10 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
     "dir/viewme.md:6 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \\"Description\\"]",

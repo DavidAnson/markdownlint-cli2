@@ -692,6 +692,7 @@ const createDirInfos = async (
   }
 
   // Apply configuration overrides
+  const validCombines = new Set([ "inherit", "merge", "replace" ]);
   /** @type {DirInfo[]} */
   const overrideDirInfos = [];
   for (const dirInfo of dirInfos) {
@@ -699,11 +700,18 @@ const createDirInfos = async (
     for (const override of overrides) {
       const { filter, config, combine } = override;
       // eslint-disable-next-line unicorn/prefer-continue
-      if (filter && config && (filter.length > 0) && ((combine === "merge") || (combine === "replace"))) {
+      if (config && filter && (filter.length > 0) && validCombines.has(combine)) {
         const filteredFiles = filterByGlobs(dirInfo.dir, dirInfo.files, filter);
         if (filteredFiles.length > 0) {
           dirInfo.files = dirInfo.files.filter((file) => !filteredFiles.includes(file));
-          const overrideConfig = (combine === "merge") ? { ...dirInfo.markdownlintOptions?.config, ...config } : config;
+          // combine === "replace"
+          let overrideConfig = config;
+          // eslint-disable-next-line max-depth
+          if (combine === "merge") {
+            overrideConfig = { ...dirInfo.markdownlintOptions?.config, ...config };
+          } else if (combine === "inherit") {
+            overrideConfig = { ...config, ...dirInfo.markdownlintOptions?.config };
+          }
           const overrideDirInfo = {
             ...dirInfo,
             "files": filteredFiles,
@@ -1189,7 +1197,7 @@ export const main = async (/** @type {Parameters} */ params) => {
  * @typedef Override
  * @property {string[]} filter Globs to filter.
  * @property {Configuration} config Configuration object.
- * @property {"merge"|"replace"} combine Combine strategy.
+ * @property {"inherit"|"merge"|"replace"} combine Combine strategy.
  */
 
 /**
