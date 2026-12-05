@@ -7682,7 +7682,7 @@ exports[`markdownlint-cli2-test-fs.mjs > overrides (fs) 1`] = `
     "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
     "Finding: **/*.md",
     "Linting: 4 files",
-    "Summary: 14 issues in 4 files"
+    "Summary: 13 issues in 4 files"
   ],
   "stderr": [
     "copyme.md:5 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
@@ -7691,7 +7691,6 @@ exports[`markdownlint-cli2-test-fs.mjs > overrides (fs) 1`] = `
     "copyme.md:14:14 error MD047/single-trailing-newline Files should end with a single newline character",
     "dir/copyme.md:3:10 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
     "dir/copyme.md:5 error MD012/no-multiple-blanks Multiple consecutive blank lines [Expected: 1; Actual: 2]",
-    "dir/copyme.md:6 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \\"Description\\"]",
     "dir/copyme.md:12:4 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"##  Summary\\"]",
     "dir/viewme.md:3:10 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
     "dir/viewme.md:6 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \\"Description\\"]",
@@ -7713,8 +7712,8 @@ exports[`markdownlint-cli2-test-fs.mjs > overrides-scenarios (fs) 1`] = `
   "stdout": [
     "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
     "Finding: **/*.md",
-    "Linting: 33 files",
-    "Summary: 54 issues in 33 files"
+    "Linting: 42 files",
+    "Summary: 64 issues in 42 files"
   ],
   "stderr": [
     "all-overridden/copy.md:1:11 error MD047/single-trailing-newline Files should end with a single newline character",
@@ -7722,6 +7721,10 @@ exports[`markdownlint-cli2-test-fs.mjs > overrides-scenarios (fs) 1`] = `
     "bare/file.md:1:11 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
     "bare/file.md:1:3 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"#  Heading\\"]",
     "bare/file.md:1:11 error MD047/single-trailing-newline Files should end with a single newline character",
+    "combines/inherit.md:1:11 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
+    "combines/merge.md:1:3 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"#  Heading\\"]",
+    "combines/replace.md:1:3 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"#  Heading\\"]",
+    "combines/replace.md:1:11 error MD047/single-trailing-newline Files should end with a single newline character",
     "empty-base/file.md:1:11 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
     "empty-base/file.md:1:3 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"#  Heading\\"]",
     "empty-config/copy.md:1:11 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
@@ -7735,6 +7738,12 @@ exports[`markdownlint-cli2-test-fs.mjs > overrides-scenarios (fs) 1`] = `
     "globs/duplicate.md:1:3 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"#  Heading\\"]",
     "globs/duplicate.md:1:11 error MD047/single-trailing-newline Files should end with a single newline character",
     "globs/file.md:1:3 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"#  Heading\\"]",
+    "inherit/copy.md:1:11 error MD047/single-trailing-newline Files should end with a single newline character",
+    "inherit/duplicate.md:1:11 error MD047/single-trailing-newline Files should end with a single newline character",
+    "inherit/file.md:1:3 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"#  Heading\\"]",
+    "merge/copy.md:1:11 error MD047/single-trailing-newline Files should end with a single newline character",
+    "merge/duplicate.md:1:11 error MD047/single-trailing-newline Files should end with a single newline character",
+    "merge/file.md:1:3 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"#  Heading\\"]",
     "missing-base/file.md:1:11 error MD009/no-trailing-spaces Trailing spaces [Expected: 0 or 2; Actual: 1]",
     "missing-base/file.md:1:3 error MD019/no-multiple-space-atx Multiple spaces after hash on atx style heading [Context: \\"#  Heading\\"]",
     "multiple/copy.md:1:11 error MD047/single-trailing-newline Files should end with a single newline character",

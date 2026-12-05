@@ -16,6 +16,13 @@
         "no-multiple-blanks": false
       },
       "combine": "merge"
+    },
+    {
+      "filter": [ "dir/copyme.md" ],
+      "config": {
+        "single-title": false
+      },
+      "combine": "inherit"
     }
   ]
 }

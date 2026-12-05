@@ -438,9 +438,10 @@ used to prevent the execution of untrusted code.
           matching `Override` is used
       - `config`: `markdownlint` `config` object (as defined for parent object
         above)
-      - `combine`: `String` value `merge` or `replace`:
-        - `merge`: Merges override `config` values with parent config
-        - `replace`: Replaces parent `config` values with override config
+      - `combine`: `String` value `inherit`, `merge`, or `replace`:
+        - `inherit`: Merges parent `config` values on top of override config
+        - `merge`: Merges override `config` values on top of parent config
+        - `replace`: Replaces parent `config` with override config
   - `showFound`: `Boolean` value to display the list of found files on `stdout`
     - This top-level setting is valid **only** in the directory from which
       `markdownlint-cli2` is run and **only** when `noProgress` has not been set

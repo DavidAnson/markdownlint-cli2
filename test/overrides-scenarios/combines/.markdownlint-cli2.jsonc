@@ -1,0 +1,33 @@
+{
+  "config": {
+    "no-multiple-space-atx": false,
+    "no-trailing-spaces": true,
+    "single-trailing-newline": false
+  },
+  "overrides": [
+    {
+      "filter": [ "inherit.md" ],
+      "config": {
+        "no-multiple-space-atx": true,
+        "no-trailing-spaces": false
+      },
+      "combine": "inherit"
+    },
+    {
+      "filter": [ "merge.md" ],
+      "config": {
+        "no-multiple-space-atx": true,
+        "no-trailing-spaces": false
+      },
+      "combine": "merge"
+    },
+    {
+      "filter": [ "replace.md" ],
+      "config": {
+        "no-multiple-space-atx": true,
+        "no-trailing-spaces": false
+      },
+      "combine": "replace"
+    }
+  ]
+}
