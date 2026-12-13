@@ -1,0 +1,5 @@
+{
+  "outputFormatters": [
+    [ "./ansi-output-formatter.mjs" ]
+  ]
+}

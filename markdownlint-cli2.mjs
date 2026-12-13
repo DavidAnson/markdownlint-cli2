@@ -1255,8 +1255,14 @@ export const main = async (/** @type {Parameters} */ params) => {
  */
 
 /**
+ * @typedef LoggerOptions
+ * @property {boolean} [preserveAnsiEscapeCodes] True to preserve ANSI escape codes in console output.
+ */
+
+/**
  * @callback Logger
- * @param {string} msg Message.
+ * @param {string} message Message.
+ * @param {LoggerOptions} [options] Options.
  * @returns {void}
  */
 

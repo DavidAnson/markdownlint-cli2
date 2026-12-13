@@ -158,7 +158,7 @@ test.suite(import.meta.url.replace(/^.*?\/(?<name>[^/]*)$/u, "$<name>"), () => {
   });
 
   test("validateMarkdownlintCli2ConfigSchema", async (t) => {
-    t.plan(125);
+    t.plan(126);
 
     // Validate schema
     const ajv = new Ajv({

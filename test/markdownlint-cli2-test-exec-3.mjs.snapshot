@@ -1173,6 +1173,28 @@ exports[`markdownlint-cli2-test-exec.mjs > one-argument-config-arg (exec) 1`] = 
 }
 `;
 
+exports[`markdownlint-cli2-test-exec.mjs > outputFormatters-ansi (exec) 1`] = `
+{
+  "exitCode": 1,
+  "stdout": [
+    "markdownlint-cli2 vX.Y.Z (markdownlint vX.Y.Z)",
+    "Finding: **/*.md",
+    "Linting: 1 file",
+    "Summary: 5 issues in 1 file",
+    "yellow",
+    "\\u001b[93myellowBright\\u001b[39m"
+  ],
+  "stderr": [
+    "red",
+    "\\u001b[91mredBright\\u001b[39m"
+  ],
+  "formatterCodeQuality": [],
+  "formatterJson": [],
+  "formatterJunit": [],
+  "formatterSarif": []
+}
+`;
+
 exports[`markdownlint-cli2-test-exec.mjs > overrides-scenarios (exec) 1`] = `
 {
   "exitCode": 1,

@@ -1088,6 +1088,15 @@ const testCases = (/** @type {TestConfiguration} */ {
   });
 
   testCase({
+    "name": "outputFormatters-ansi",
+    "args": [ "**/*.md" ],
+    "exitCode": 1,
+    "env": {
+      "FORCE_COLOR": "1"
+    }
+  });
+
+  testCase({
     "name": "outputFormatters-clean",
     "args": [ "**/*.md" ],
     "exitCode": 0,

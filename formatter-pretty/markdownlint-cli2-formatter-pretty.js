@@ -2,7 +2,7 @@
 
 "use strict";
 
-const { styleText } = process.getBuiltinModule("node:util");
+const { stripVTControlCharacters, styleText } = process.getBuiltinModule("node:util");
 
 /** @typedef {import("../markdownlint-cli2.mjs").OutputFormatterOptions} OutputFormatterOptions */
 
@@ -18,7 +18,21 @@ const outputFormatter = async (/** @type {OutputFormatterOptions} */ options, /*
   const { appendLink } = (params || {});
   const { "default": terminalLink } = await import("terminal-link");
   for (const errorInfo of results) {
-    const { fileName, lineNumber, ruleNames, ruleDescription, ruleInformation, errorDetail, errorContext, errorRange, severity } = errorInfo;
+    const { lineNumber, errorRange, severity } = errorInfo;
+    let { fileName, ruleNames, ruleDescription, ruleInformation, errorDetail, errorContext } = errorInfo;
+    // Sanitize uncontrolled strings because preserveAnsiEscapeCodes is passed to logError below
+    fileName = stripVTControlCharacters(fileName);
+    ruleNames = ruleNames.map((s) => stripVTControlCharacters(s));
+    ruleDescription = stripVTControlCharacters(ruleDescription);
+    if (ruleInformation) {
+      ruleInformation = stripVTControlCharacters(ruleInformation);
+    }
+    if (errorDetail) {
+      errorDetail = stripVTControlCharacters(errorDetail);
+    }
+    if (errorContext) {
+      errorContext = stripVTControlCharacters(errorContext);
+    }
     const ruleName = ruleNames.join("/");
     const ruleText = ruleInformation
       ? terminalLink.stderr(ruleName, ruleInformation, { "fallback": false })
@@ -42,7 +56,8 @@ const outputFormatter = async (/** @type {OutputFormatterOptions} */ options, /*
       " " +
       ruleDescription +
       styleText("yellow", detailsAndContext) +
-      (appendText.length > 0 ? styleText("blueBright", appendText) : "")
+      (appendText.length > 0 ? styleText("blueBright", appendText) : ""),
+      { "preserveAnsiEscapeCodes": true }
     );
   }
 };
