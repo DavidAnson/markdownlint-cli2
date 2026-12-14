@@ -83,7 +83,7 @@
     "@playwright/test": "1.65.2",
     "@stylistic/eslint-plugin": "6.0.1",
     "ajv": "8.20.0",
-    "concurrently": "10.0.7",
+    "concurrently": "10.1.0",
     "cpy-cli": "7.0.0",
     "cpy": "13.2.3",
     "eslint-node-test": "1.0.1",
