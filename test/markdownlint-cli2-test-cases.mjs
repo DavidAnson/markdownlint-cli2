@@ -493,14 +493,14 @@ const testCases = (/** @type {TestConfiguration} */ {
     "name": "markdownlint-cjs-invalid",
     "args": [ ".*" ],
     "exitCode": 2,
-    "stderrRe": /Unable to import module '.*\.markdownlint\.cjs'/su
+    "stderrRe": /Unable to import module '.*\.markdownlint\.cjs'.*SyntaxError:/su
   });
 
   testCase({
     "name": "markdownlint-mjs-invalid",
     "args": [ ".*" ],
     "exitCode": 2,
-    "stderrRe": /Unable to import module '.*\.markdownlint\.mjs'/su
+    "stderrRe": /Unable to import module '.*\.markdownlint\.mjs'.*SyntaxError:/su
   });
 
   testCase({
@@ -626,14 +626,14 @@ const testCases = (/** @type {TestConfiguration} */ {
     "name": "markdownlint-cli2-cjs-invalid",
     "args": [ ".*" ],
     "exitCode": 2,
-    "stderrRe": /'[^']*\.markdownlint-cli2\.cjs'.*Unable to import module '/su
+    "stderrRe": /'[^']*\.markdownlint-cli2\.cjs'.*Unable to import module '.*SyntaxError:/su
   });
 
   testCase({
     "name": "markdownlint-cli2-mjs-invalid",
     "args": [ ".*" ],
     "exitCode": 2,
-    "stderrRe": /'[^']*\.markdownlint-cli2\.mjs'.*Unable to import module '/su
+    "stderrRe": /'[^']*\.markdownlint-cli2\.mjs'.*Unable to import module '.*SyntaxError:/su
   });
 
   testCase({
@@ -892,8 +892,7 @@ const testCases = (/** @type {TestConfiguration} */ {
     "name": "config-file-unrecognized-arg",
     "args": [ "--config", "cfg/unrecognized.txt", "**/*.md" ],
     "exitCode": 2,
-    "stderrRe":
-      /Unable to use configuration file '[^']*cfg\/unrecognized\.txt'; Configuration file should be one of the supported names \(e\.g\., '\.markdownlint-cli2\.jsonc'\) or a prefix with a supported name \(e\.g\., 'example\.markdownlint-cli2\.jsonc'\) or have a supported extension \(e.g., jsonc, json, yaml, yml, cjs, mjs\)\./u,
+    "stderrRe": /Unable to use configuration file '[^']*cfg\/unrecognized\.txt'; Configuration file should be one of the supported names \(e\.g\., '\.markdownlint-cli2\.jsonc'\) or a prefix with a supported name \(e\.g\., 'example\.markdownlint-cli2\.jsonc'\) or have a supported extension \(e.g., jsonc, json, yaml, yml, cjs, mjs\)\./u,
     "cwd": "config-files"
   });
 
@@ -1013,7 +1012,7 @@ const testCases = (/** @type {TestConfiguration} */ {
     "name": "customRules-missing",
     "args": [ ".*" ],
     "exitCode": 2,
-    "stderrRe": /Unable to import module 'missing-package'\./u
+    "stderrRe": /Unable to import module 'missing-package'\..*\[ERR_MODULE_NOT_FOUND\]/su
   });
 
   testCase({
@@ -1039,7 +1038,7 @@ const testCases = (/** @type {TestConfiguration} */ {
     "name": "markdownItPlugins-missing",
     "args": [ ".*" ],
     "exitCode": 2,
-    "stderrRe": /Unable to import module 'missing-package'\./u
+    "stderrRe": /Unable to import module 'missing-package'\..*\[ERR_MODULE_NOT_FOUND\]/su
   });
 
   testCase({
@@ -1111,7 +1110,7 @@ const testCases = (/** @type {TestConfiguration} */ {
     "name": "outputFormatters-missing",
     "args": [ ".*" ],
     "exitCode": 2,
-    "stderrRe": /Unable to import module 'missing-package'\./u
+    "stderrRe": /Unable to import module 'missing-package'\..*\[ERR_MODULE_NOT_FOUND\]/su
   });
 
   testCase({

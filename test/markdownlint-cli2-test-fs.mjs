@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { format } from "node:util";
 import * as globby from "globby";
 import { main as markdownlintCli2 } from "../markdownlint-cli2.mjs";
 import testCases from "./markdownlint-cli2-test-cases.mjs";
@@ -34,7 +35,7 @@ const invoke = (/** @type {string} */ relative, /** @type {string[]} */ args, /*
     "fs": fsVirtual
   }).
     catch((error) => {
-      stderr.push(error.message);
+      stderr.push(format("%O", error));
       return 2;
     }).
     then((exitCode) => ({
