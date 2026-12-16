@@ -106,6 +106,11 @@
     "markdownlint-rule-extended-ascii": "0.2.1",
     "terminal-link": "5.0.0"
   },
+  "overrides": {
+    "micromark-extension-math@3.1.0": {
+      "katex": "0.18.2"
+    }
+  },
   "keywords": [
     "markdown",
     "lint",

@@ -145,6 +145,7 @@ export default defineConfig(
     "rules": {
       "package-json/dependency-version-range": [ "error", { "range": "exact" } ],
       "package-json/no-absolute-paths-in-scripts": "off",
+      "package-json/no-overrides-in-published-package": "off",
       "package-json/no-redundant-files": "off",
       "package-json/peer-dependencies-as-dev-dependencies": "off",
       "package-json/prefer-side-effects-field": "off",
