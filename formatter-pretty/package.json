@@ -1,6 +1,6 @@
 {
   "name": "markdownlint-cli2-formatter-pretty",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "description": "An output formatter for markdownlint-cli2 that looks like markdownlint-cli2-formatter-default with color and clickable links",
   "author": "David Anson (https://dlaa.me/)",
   "license": "MIT",
@@ -12,7 +12,7 @@
     "markdownlint-cli2-formatter-pretty.js"
   ],
   "peerDependencies": {
-    "markdownlint-cli2": ">=0.0.4"
+    "markdownlint-cli2": ">=0.25.0"
   },
   "dependencies": {
     "terminal-link": "5.0.0"
