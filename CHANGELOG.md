@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.0
+
+- Add `--no-modules` parameter
+- Add `inherit` to `overrides` configuration
+- Strip ANSI escape codes from all output
+- Update dependencies
+
 ## 0.24.2
 
 - Update dependencies (including `markdownlint`)

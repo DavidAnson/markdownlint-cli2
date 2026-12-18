@@ -1,7 +1,7 @@
 // @ts-check
 
 const packageName = "markdownlint-cli2";
-const packageVersion = "0.24.2";
+const packageVersion = "0.25.0";
 
 const libraryName = "markdownlint";
 
