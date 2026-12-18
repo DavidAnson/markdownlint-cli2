@@ -65,7 +65,12 @@ export default defineConfig(
       "sort-imports": "off",
 
       "@stylistic/dot-location": [ "error", "object" ],
-      "@stylistic/list-style": [ "error", { "singleLine": { "spacing": "never" }, "overrides": { "[]": { "singleLine": { "spacing": "always" } } } } ],
+      "@stylistic/list-style": [ "error", {
+        "overrides": {
+          "{}": { "singleLine": { "spacing": "always" } },
+          "[]": { "singleLine": { "spacing": "always" } }
+        }
+      } ],
       "@stylistic/operator-linebreak": [ "error", "after", { "overrides": { "?": "before", ":": "before" } } ],
       "@stylistic/padded-blocks": "off",
 
