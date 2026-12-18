@@ -10,6 +10,7 @@ RUN npm install --global --no-package-lock --omit=dev \
     @github/markdownlint-github \
     @johnzook/sentences-per-line \
     @pchalin/markdownlint-rule-link-pattern \
+    @rm-industries/markdownlint-frontmatter \
     markdownlint-rule-complete \
     markdownlint-rule-enhanced-proper-names \
     markdownlint-rule-extended-ascii \
