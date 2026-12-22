@@ -59,7 +59,7 @@ module.exports = {
     "fallback": {
       "buffer": false,
       "child_process": false,
-      "fs": false,
+      "fs": require.resolve("./fs-stub.cjs"),
       "os": require.resolve("./os-stub.cjs"),
       "path": require.resolve("path-browserify"),
       "process": require.resolve("./process-stub.cjs"),
