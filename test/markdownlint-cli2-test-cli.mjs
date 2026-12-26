@@ -8,7 +8,6 @@ const baseDir = import.meta.dirname;
 
 const repositoryPath = (/** @type {string} */ name) => path.join(baseDir, "..", name);
 
-// eslint-disable-next-line unicorn/no-useless-undefined
 const invokeStdin = (/** @type {string[]} */ args, /** @type {string} */ stdin, /** @type {string | undefined} */ cwd = undefined) => (
   execa(
     "node",

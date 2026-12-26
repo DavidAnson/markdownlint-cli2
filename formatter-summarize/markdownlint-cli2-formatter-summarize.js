@@ -9,10 +9,10 @@
 
 /**
  * @typedef {object} Parameters
- * @property {boolean} byFile By file.
- * @property {boolean} byRule By rule.
- * @property {boolean} byFileByRule By file by rule.
- * @property {boolean} byRuleByFile By rule by file.
+ * @property {boolean} [byFile] By file.
+ * @property {boolean} [byRule] By rule.
+ * @property {boolean} [byFileByRule] By file by rule.
+ * @property {boolean} [byRuleByFile] By rule by file.
  */
 
 /**
@@ -28,9 +28,9 @@ const logColumns = (log, countOrLabel, name, indent = 0) => {
 };
 
 // Summarize the results
-const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params) => {
+const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params = {}) => {
   const { logMessage, results } = options;
-  const { byFile, byRule, byFileByRule, byRuleByFile } = (params || {});
+  const { byFile, byRule, byFileByRule, byRuleByFile } = params;
   // Calculate statistics
   const countByFile = new Map();
   const countByRule = new Map();

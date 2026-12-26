@@ -8,14 +8,14 @@ const { stripVTControlCharacters, styleText } = process.getBuiltinModule("node:u
 
 /**
  * @typedef {object} Parameters
- * @property {boolean} appendLink Whether to append (vs. embed) links.
+ * @property {boolean} [appendLink] Whether to append (vs. embed) links.
  */
 
 // Formats markdownlint-cli2 results in the style of `markdownlint-cli` with
 // color and clickable links
-const outputFormatter = async (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params) => {
+const outputFormatter = async (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params = {}) => {
   const { results, logError } = options;
-  const { appendLink } = (params || {});
+  const { appendLink } = params;
   const { "default": terminalLink } = await import("terminal-link");
   for (const errorInfo of results) {
     const { lineNumber, errorRange, severity } = errorInfo;

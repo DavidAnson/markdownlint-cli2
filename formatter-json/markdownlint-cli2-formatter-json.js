@@ -8,15 +8,15 @@ const path = require("node:path");
 
 /**
  * @typedef {object} Parameters
- * @property {string} name Output file name.
- * @property {number} spaces Number of spaces to indent.
+ * @property {string} [name] Output file name.
+ * @property {number} [spaces] Number of spaces to indent.
  */
 
 // Writes markdownlint-cli2 results to a file in JSON format
-const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params) => {
+const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params = {}) => {
   const { directory, fsPromises, results } = options;
   // eslint-disable-next-line unicorn/prefer-default-parameters
-  const { name, spaces } = (params || {});
+  const { name, spaces } = params;
   const content = JSON.stringify(results, null, spaces || 2);
   return fsPromises.writeFile(
     path.resolve(
