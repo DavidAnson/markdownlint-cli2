@@ -9,7 +9,7 @@ const packageJson = require("./package.json");
 
 /**
  * @typedef {object} Parameters
- * @property {string} name Output file name.
+ * @property {string} [name] Output file name.
  */
 
 // https://docs.oasis-open.org/sarif/sarif/v2.0/csprd01/sarif-v2.0-csprd01.html
@@ -52,10 +52,10 @@ const toUpper = (/** @type {string} */ s) => s.toUpperCase();
 
 // Writes markdownlint-cli2 results to a file in Static Analysis Results
 // Interchange Format/SARIF
-const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params) => {
+const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params = {}) => {
   const { directory, fsPromises, results } = options;
   // eslint-disable-next-line unicorn/prefer-default-parameters
-  const { name } = (params || {});
+  const { name } = params;
 
   // Create SARIF object
   /** @type {SarifRule[]} */
@@ -90,9 +90,7 @@ const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @typ
     // Format rule name per SARIF validator rule SARIF2012
     const ruleName = ruleNames.
       join(" ").
-      // eslint-disable-next-line unicorn/no-unsafe-string-replacement
       replace(/\w/gu, toLower).
-      // eslint-disable-next-line unicorn/no-unsafe-string-replacement
       replace(/\b\w/gu, toUpper).
       replace(/[^\dA-Za-z]/gu, "");
     const errorDetailText = errorDetail ? `, ${errorDetail}` : "";

@@ -77,7 +77,7 @@ const normalize = (/** @type {string} */ path) => path.replace(/^[A-Za-z]:/u, ""
 /* eslint-disable no-param-reassign */
 
 class FsVirtual {
-  constructor(/** @type {[string, string][]=} */ initialFiles) {
+  constructor(/** @type {[string, string][]} */ initialFiles = []) {
 
     this.files = new Map();
     this.dirs = new Set();
@@ -92,7 +92,7 @@ class FsVirtual {
       }
     };
 
-    this.updateFiles(initialFiles || []);
+    this.updateFiles(initialFiles);
 
     this.promises = {
 

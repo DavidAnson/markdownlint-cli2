@@ -9,14 +9,14 @@ const junitReportBuilder = require("junit-report-builder");
 
 /**
  * @typedef {object} Parameters
- * @property {string} name Output file name.
+ * @property {string} [name] Output file name.
  */
 
 // Writes markdownlint-cli2 results to a file in JUnit XML format
-const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params) => {
+const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params = {}) => {
   const { directory, fsPromises, results } = options;
   // eslint-disable-next-line unicorn/prefer-default-parameters
-  const { name } = (params || {});
+  const { name } = params;
   // Get a new builder instance because the default builder is shared
   // @ts-ignore
   const builder = junitReportBuilder.newBuilder();

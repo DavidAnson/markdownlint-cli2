@@ -9,10 +9,10 @@ const { createHash } = require("node:crypto");
 
 /**
  * @typedef {object} Parameters
- * @property {string} name Output file name.
- * @property { "info" | "minor" | "major" | "critical" | "blocker" } severity Default issue severity.
- * @property { "info" | "minor" | "major" | "critical" | "blocker" } severityError Issue severity for errors.
- * @property { "info" | "minor" | "major" | "critical" | "blocker" } severityWarning Issue severity for warnings.
+ * @property {string} [name] Output file name.
+ * @property { "info" | "minor" | "major" | "critical" | "blocker" } [severity] Default issue severity.
+ * @property { "info" | "minor" | "major" | "critical" | "blocker" } [severityError] Issue severity for errors.
+ * @property { "info" | "minor" | "major" | "critical" | "blocker" } [severityWarning] Issue severity for warnings.
  */
 
 /**
@@ -27,10 +27,10 @@ const createFingerprint = function createFingerprint(violation) {
 
 // Writes markdownlint-cli2 results to a GitLab Code Quality report JSON file.
 // See: https://docs.gitlab.com/ci/testing/code_quality/#code-quality-report-format
-const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params) => {
+const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @type {Parameters} */ params = {}) => {
   const { directory, fsPromises, results } = options;
   // eslint-disable-next-line unicorn/prefer-default-parameters
-  const { name, severity, severityError, severityWarning } = (params || {});
+  const { name, severity, severityError, severityWarning } = params;
   const issues = [];
 
   for (const errorInfo of results) {

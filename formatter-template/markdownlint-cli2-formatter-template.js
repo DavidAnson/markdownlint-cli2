@@ -6,7 +6,7 @@
 
 /**
  * @typedef {object} Parameters
- * @property {string} template Template
+ * @property {string} [template] Template
  */
 
 // eslint-disable-next-line no-template-curly-in-string
@@ -55,7 +55,6 @@ const outputFormatter = (/** @type {OutputFormatterOptions} */ options, /** @typ
 
     let output = template;
     for (const tokenRe of tokenRes) {
-      // eslint-disable-next-line unicorn/no-unsafe-string-replacement
       output = output.replaceAll(tokenRe, replacer).replaceAll(tokenRe, replacer);
     }
     logError(output);

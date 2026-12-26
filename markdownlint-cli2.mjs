@@ -594,6 +594,7 @@ const createDirInfos = async (
       delete dirToDirInfo[dir];
     } else {
       const { noModules } = context;
+      // eslint-disable-next-line unicorn/prefer-default-parameters
       const { markdownlintOptions, relativeDir } = dirInfo;
       const effectiveDir = relativeDir || dir;
       const effectiveModulePaths = resolveModulePaths(
@@ -945,6 +946,7 @@ export const main = async (/** @type {Parameters} */ params) => {
   // Capture parameters
   const {
     directory,
+    // eslint-disable-next-line unicorn/prefer-default-parameters
     argv,
     optionsDefault,
     optionsOverride,
@@ -966,10 +968,8 @@ export const main = async (/** @type {Parameters} */ params) => {
   // Merge and process args/argv
   let fixDefault = false;
   /** @type {undefined | null | string} */
-  // eslint-disable-next-line unicorn/no-useless-undefined
   let configPath = undefined;
   /** @type {undefined | null | string} */
-  // eslint-disable-next-line unicorn/no-useless-undefined
   let configPointer = undefined;
   let useStdin = false;
   let sawDashDash = false;
