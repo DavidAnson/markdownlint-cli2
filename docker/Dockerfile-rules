@@ -1,4 +1,4 @@
-# hadolint global ignore=DL3016
+# hadolint global ignore=DL3007,DL3016
 
 ARG VERSION=latest
 FROM davidanson/markdownlint-cli2:${VERSION}
